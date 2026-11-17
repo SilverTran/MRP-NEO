@@ -1,0 +1,3801 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cẩm Nang Hướng Dẫn Sử Dụng Hệ Thống ERP / MRP - NEOBAGS V25.02</title>
+
+  <!-- CHẶN HOÀN TOÀN CÔNG CỤ TÌM KIẾM VÀ BOT AI THU THẬP DỮ LIỆU -->
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+  <meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+  <meta name="bingbot" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+  <meta name="referrer" content="no-referrer">
+
+  <!-- KHỞI TẠO THEME SỚM ĐỂ TRÁNH FOUC (MẶC ĐỊNH LÀ LIGHT) -->
+  <script>
+    (function() {
+      try {
+        const saved = localStorage.getItem('mrp_manual_theme');
+        if (saved === 'dark') {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        } else {
+          document.documentElement.setAttribute('data-theme', 'light');
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <style>
+    /* THEME VARIABLES: LIGHT THEME IS DEFAULT */
+    :root, [data-theme="light"] {
+      --bg-dark: #f8fafc;
+      --bg-surface: #ffffff;
+      --bg-card: #f1f5f9;
+      --bg-card-hover: #e2e8f0;
+      --border-color: #cbd5e1;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --text-dim: #64748b;
+      --navbar-bg: rgba(255, 255, 255, 0.95);
+      --navbar-border: #e2e8f0;
+      --nav-input-bg: #f8fafc;
+      --nav-input-border: #cbd5e1;
+      --nav-input-color: #0f172a;
+      --hero-bg: linear-gradient(180deg, #e2e8f0 0%, #f8fafc 100%);
+      --hero-title-gradient: linear-gradient(90deg, #0284c7, #2563eb, #7c3aed);
+      --table-th-bg: #f1f5f9;
+      --table-th-color: #0369a1;
+      --table-td-border: #e2e8f0;
+      --table-td-color: #1e293b;
+      --table-hover: rgba(226, 232, 240, 0.6);
+      --step-bg: #f8fafc;
+      --step-border: #0284c7;
+      --lineage-bg: #f0f9ff;
+      --lineage-border: #bae6fd;
+      --faq-header-bg: #f8fafc;
+      --faq-body-bg: #ffffff;
+      --chat-win-bg: #ffffff;
+      --chat-header-bg: #0284c7;
+      --chat-tabs-bg: #f1f5f9;
+      --chat-bot-msg-bg: #f1f5f9;
+      --chat-bot-msg-color: #0f172a;
+      --chat-bot-msg-border: #e2e8f0;
+      --chat-chip-bg: #ffffff;
+      --chat-chip-border: #cbd5e1;
+      --chat-chip-color: #0284c7;
+      --chat-input-area-bg: #ffffff;
+      --chat-input-bg: #f8fafc;
+      --chat-input-border: #cbd5e1;
+      --chat-input-color: #0f172a;
+      --footer-bg: #f1f5f9;
+      --footer-border: #e2e8f0;
+      --footer-text: #64748b;
+      --accent: #0284c7;
+      --shadow-sm: 0 1px 3px rgba(0,0,0,0.08);
+      --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.1);
+      --shadow-lg: 0 10px 25px -5px rgba(0,0,0,0.12);
+      --radius: 8px;
+
+      /* Bootstrap Action Colors (Consistent across themes) */
+      --btn-success: #28a745;
+      --btn-success-hover: #218838;
+      --btn-primary: #007bff;
+      --btn-primary-hover: #0069d9;
+      --btn-info: #17a2b8;
+      --btn-info-hover: #138496;
+      --btn-warning: #ffc107;
+      --btn-warning-hover: #e0a800;
+      --btn-danger: #dc3545;
+      --btn-danger-hover: #c82333;
+      --btn-dark: #343a40;
+      --btn-secondary: #6c757d;
+    }
+
+    /* DARK THEME */
+    [data-theme="dark"] {
+      --bg-dark: #0f172a;
+      --bg-surface: #1e293b;
+      --bg-card: #1a2234;
+      --bg-card-hover: #222e44;
+      --border-color: #334155;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+      --navbar-bg: rgba(15, 23, 42, 0.95);
+      --navbar-border: #334155;
+      --nav-input-bg: #1e293b;
+      --nav-input-border: #334155;
+      --nav-input-color: #ffffff;
+      --hero-bg: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
+      --hero-title-gradient: linear-gradient(90deg, #38bdf8, #818cf8, #c084fc);
+      --table-th-bg: #111827;
+      --table-th-color: #38bdf8;
+      --table-td-border: rgba(51, 65, 85, 0.6);
+      --table-td-color: #cbd5e1;
+      --table-hover: rgba(51, 65, 85, 0.3);
+      --step-bg: rgba(15, 23, 42, 0.6);
+      --step-border: #0284c7;
+      --lineage-bg: #0b1329;
+      --lineage-border: #1e3a8a;
+      --faq-header-bg: #1e293b;
+      --faq-body-bg: #131c2e;
+      --chat-win-bg: #111827;
+      --chat-header-bg: #1e293b;
+      --chat-tabs-bg: #0f172a;
+      --chat-bot-msg-bg: #1f2937;
+      --chat-bot-msg-color: #e5e7eb;
+      --chat-bot-msg-border: #374151;
+      --chat-chip-bg: #111827;
+      --chat-chip-border: #374151;
+      --chat-chip-color: #38bdf8;
+      --chat-input-area-bg: #1e293b;
+      --chat-input-bg: #0f172a;
+      --chat-input-border: #334155;
+      --chat-input-color: #ffffff;
+      --footer-bg: #090d16;
+      --footer-border: #334155;
+      --footer-text: #64748b;
+      --accent: #38bdf8;
+      --shadow-sm: 0 1px 3px rgba(0,0,0,0.3);
+      --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.4);
+      --shadow-lg: 0 10px 25px -5px rgba(0,0,0,0.5);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      line-height: 1.6;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+    .module-section, .submodule-card, .pipeline-card {
+      scroll-margin-top: 5rem;
+    }
+
+    /* TOP NAVBAR */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--navbar-bg);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--navbar-border);
+      padding: 0.75rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      box-shadow: var(--shadow-sm);
+    }
+    .brand-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+      color: var(--text-main);
+    }
+    .brand-logo {
+      background: linear-gradient(135deg, #0284c7, #0369a1);
+      color: #fff;
+      font-weight: 900;
+      font-size: 1.1rem;
+      padding: 0.35rem 0.65rem;
+      border-radius: 6px;
+      letter-spacing: 1px;
+    }
+    .brand-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      color: var(--text-main);
+    }
+    .brand-badge {
+      font-size: 0.75rem;
+      background: #0284c7;
+      color: #ffffff;
+      padding: 0.2rem 0.5rem;
+      border-radius: 9999px;
+      font-weight: 600;
+    }
+
+    .nav-search {
+      flex: 1;
+      max-width: 460px;
+      position: relative;
+    }
+    .nav-search input {
+      width: 100%;
+      background: var(--nav-input-bg);
+      border: 1px solid var(--nav-input-border);
+      color: var(--nav-input-color);
+      padding: 0.5rem 1rem 0.5rem 2.5rem;
+      border-radius: 9999px;
+      font-size: 0.9rem;
+      outline: none;
+      transition: all 0.2s ease;
+    }
+    .nav-search input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.2);
+    }
+    .nav-search-icon {
+      position: absolute;
+      left: 0.85rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-dim);
+      font-size: 0.95rem;
+      pointer-events: none;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .btn-theme-toggle {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      padding: 0.45rem 0.85rem;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .btn-theme-toggle:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .btn-portal {
+      background: #0284c7;
+      color: #fff;
+      border: none;
+      padding: 0.45rem 0.9rem;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+    .btn-portal:hover {
+      background: #0369a1;
+    }
+
+    /* HERO BANNER */
+    .hero {
+      background: var(--hero-bg);
+      border-bottom: 1px solid var(--border-color);
+      padding: 2.5rem 1.5rem;
+      text-align: center;
+    }
+    .hero h1 {
+      font-size: 2.1rem;
+      font-weight: 800;
+      margin-bottom: 0.6rem;
+      background: var(--hero-title-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero p {
+      color: var(--text-muted);
+      max-width: 820px;
+      margin: 0 auto 1.5rem auto;
+      font-size: 1rem;
+    }
+
+    /* ROLE FILTER PILLS */
+    .role-filters {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.5rem;
+      margin-top: 1rem;
+    }
+    .role-pill {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      padding: 0.4rem 0.9rem;
+      border-radius: 9999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+    .role-pill:hover, .role-pill.active {
+      background: #0284c7;
+      color: #ffffff !important;
+      border-color: #38bdf8;
+    }
+
+    /* SIDEBAR ROLE FILTER PANEL */
+    .sidebar-role-panel {
+      margin-bottom: 0.85rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      padding: 0.75rem;
+    }
+    .sidebar-role-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.5rem;
+    }
+    .sidebar-role-header .sidebar-title {
+      margin-bottom: 0;
+    }
+    .btn-clear-role {
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.15rem 0.5rem;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .btn-clear-role:hover {
+      background: var(--accent);
+      color: #ffffff;
+    }
+    .sidebar-role-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+    }
+    .sidebar-role-pills .role-pill {
+      font-size: 0.75rem;
+      padding: 0.25rem 0.55rem;
+      border-radius: 6px;
+    }
+    .sidebar-filter-status {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--lineage-bg);
+      border: 1px solid var(--accent);
+      border-radius: 6px;
+      padding: 0.35rem 0.65rem;
+      margin-top: 0.6rem;
+      font-size: 0.76rem;
+      color: var(--text-main);
+      animation: fadeIn 0.2s ease;
+    }
+    .btn-reset-filter {
+      background: none;
+      border: none;
+      color: var(--accent);
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.85rem;
+      padding: 0 0.25rem;
+      line-height: 1;
+      transition: color 0.2s;
+    }
+    .btn-reset-filter:hover {
+      color: #fff;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* LAYOUT CONTAINER */
+    .main-container {
+      display: flex;
+      flex: 1;
+      max-width: 1560px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 1.5rem;
+      gap: 2rem;
+    }
+
+    /* SIDEBAR TOC */
+    .sidebar {
+      width: 290px;
+      flex-shrink: 0;
+      position: sticky;
+      top: 4.5rem;
+      height: calc(100vh - 5.5rem);
+      overflow-y: auto;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+    }
+    .sidebar::-webkit-scrollbar { width: 5px; }
+    .sidebar::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+    .sidebar-title {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+    }
+    .sidebar-nav {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+    .sidebar-nav li a {
+      display: block;
+      padding: 0.45rem 0.65rem;
+      border-radius: 6px;
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.88rem;
+      transition: all 0.2s ease;
+      border-left: 3px solid transparent;
+    }
+    .sidebar-nav li a:hover {
+      background: var(--bg-card-hover);
+      color: var(--text-main);
+    }
+    .sidebar-nav li a.active {
+      background: var(--lineage-bg);
+      color: var(--accent);
+      font-weight: 700;
+      border-left: 3px solid var(--accent);
+      padding-left: 0.75rem;
+    }
+    .sidebar-nav li a.role-matched {
+      border-left: 3px solid #0284c7;
+      background: var(--lineage-bg);
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .sidebar-nav li a.role-matched::before {
+      content: "● ";
+      color: var(--accent);
+      font-size: 0.7rem;
+      margin-right: 0.35rem;
+    }
+    .sidebar-divider {
+      height: 1px;
+      background: var(--border-color);
+      margin: 0.75rem 0;
+    }
+
+    /* MAIN CONTENT */
+    .content {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    /* GLOBAL INLINE CODE FORMATTING */
+    code {
+      font-family: SFMono-Regular, Consolas, "Liberation Mono", Menlo, Courier, monospace;
+      font-size: 0.88em;
+      padding: 0.12rem 0.38rem;
+      border-radius: 4px;
+      background: rgba(2, 132, 199, 0.08);
+      color: #0284c7;
+      border: 1px solid rgba(2, 132, 199, 0.2);
+    }
+    [data-theme="dark"] code {
+      background: rgba(56, 189, 248, 0.12);
+      color: #38bdf8;
+      border: 1px solid rgba(56, 189, 248, 0.25);
+    }
+
+    /* PIPELINE INTERACTIVE DIAGRAM */
+    .pipeline-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      box-shadow: var(--shadow-md);
+    }
+    .pipeline-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--accent);
+    }
+    .pipeline-steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 0.75rem;
+      margin-top: 1rem;
+    }
+    .pipe-step {
+      background: #1a2234;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 1rem;
+      text-align: center;
+      position: relative;
+      transition: transform 0.2s, border-color 0.2s;
+      cursor: pointer;
+    }
+    .pipe-step:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent);
+      background: #202b42;
+    }
+    .pipe-num {
+      width: 26px;
+      height: 26px;
+      background: #0284c7;
+      color: #ffffff;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      font-weight: bold;
+      margin: 0 auto 0.5rem auto;
+    }
+    .pipe-name {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #ffffff !important;
+      margin-bottom: 0.25rem;
+    }
+    .pipe-sub {
+      font-size: 0.75rem;
+      color: #cbd5e1 !important;
+    }
+
+    /* SCENARIO BOXES & POST-ACTION BOXES (DARK BACKGROUND WITH CRISP WHITE TEXT) */
+    .scenario-box {
+      background: #1a2234;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 1.25rem;
+      margin-bottom: 1.25rem;
+      color: #ffffff;
+    }
+    .scenario-box b, .scenario-box strong {
+      color: #ffffff;
+    }
+    .scenario-box .scenario-title {
+      color: #38bdf8 !important;
+      font-size: 0.95rem;
+      display: block;
+      margin-bottom: 0.75rem;
+      font-weight: 700;
+    }
+    .scenario-box .step-item {
+      background: rgba(15, 23, 42, 0.75) !important;
+      border-left: 3px solid #0284c7 !important;
+      color: #ffffff !important;
+    }
+    .scenario-box .step-num {
+      color: #38bdf8 !important;
+    }
+    .scenario-box .step-text {
+      color: #f8fafc !important;
+    }
+    .scenario-box .step-text b {
+      color: #ffffff !important;
+    }
+    .scenario-box code {
+      color: #7dd3fc !important;
+      background: rgba(56, 189, 248, 0.15) !important;
+      border: 1px solid rgba(56, 189, 248, 0.3) !important;
+      padding: 0.1rem 0.35rem;
+      border-radius: 4px;
+    }
+
+    /* POST-ACTION VERIFICATION BOXES (GREEN & BLUE) */
+    .post-action-box {
+      background: #112a1d;
+      border: 1px solid rgba(40, 167, 69, 0.5);
+      border-radius: 6px;
+      padding: 1rem;
+      margin-top: 1rem;
+      color: #f8fafc;
+    }
+    .post-action-box.blue {
+      background: #0f2438;
+      border-color: rgba(2, 132, 199, 0.5);
+    }
+    .post-action-box .action-title-green {
+      color: #4ade80 !important;
+      font-size: 0.92rem;
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 700;
+    }
+    .post-action-box .action-title-blue {
+      color: #38bdf8 !important;
+      font-size: 0.92rem;
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 700;
+    }
+    .post-action-box b, .post-action-box strong {
+      color: #ffffff !important;
+    }
+    .post-action-box ol, .post-action-box ul, .post-action-box li {
+      color: #f1f5f9 !important;
+      line-height: 1.6;
+    }
+    .post-action-box code {
+      color: #7dd3fc !important;
+      background: rgba(56, 189, 248, 0.15) !important;
+      border: 1px solid rgba(56, 189, 248, 0.3) !important;
+      padding: 0.1rem 0.35rem;
+      border-radius: 4px;
+    }
+
+    /* MODULE SECTION STYLES */
+    .module-section {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      padding: 2rem;
+      box-shadow: var(--shadow-sm);
+    }
+    .module-header {
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 1rem;
+      margin-bottom: 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.75rem;
+    }
+    .module-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .module-tag {
+      font-size: 0.75rem;
+      font-weight: 700;
+      background: #0284c7;
+      color: #fff;
+      padding: 0.25rem 0.6rem;
+      border-radius: 4px;
+      letter-spacing: 0.5px;
+    }
+    .module-title {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+    .breadcrumb-trail {
+      font-family: monospace;
+      font-size: 0.85rem;
+      color: #38bdf8;
+      background: rgba(56, 189, 248, 0.08);
+      padding: 0.35rem 0.75rem;
+      border-radius: 6px;
+      border: 1px solid rgba(56, 189, 248, 0.2);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+    }
+    .breadcrumb-label {
+      color: var(--text-muted);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    /* SUBMODULE CARDS */
+    .submodule-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+    .submodule-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .submodule-desc {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      margin-bottom: 1.25rem;
+    }
+
+    /* BUTTON BADGES (EXACT COLOR CODES) */
+    .btn-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.2rem 0.6rem;
+      border-radius: 4px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      font-family: monospace;
+      color: #fff;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.2);
+    }
+    .btn-success { background-color: var(--btn-success); }
+    .btn-primary { background-color: var(--btn-primary); }
+    .btn-info { background-color: var(--btn-info); color: #fff; }
+    .btn-warning { background-color: var(--btn-warning); color: #111; }
+    .btn-danger { background-color: var(--btn-danger); }
+    .btn-dark { background-color: var(--btn-dark); border: 1px solid #495057; }
+
+    /* TABLES STYLING */
+    .table-responsive {
+      overflow-x: auto;
+      margin: 1rem 0;
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+    }
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      text-align: left;
+    }
+    .data-table th {
+      background: var(--table-th-bg);
+      color: var(--table-th-color);
+      padding: 0.65rem 0.85rem;
+      font-weight: 600;
+      border-bottom: 1px solid var(--border-color);
+      white-space: nowrap;
+    }
+    .data-table td {
+      padding: 0.65rem 0.85rem;
+      border-bottom: 1px solid var(--table-td-border);
+      color: var(--table-td-color);
+    }
+    .data-table tr:last-child td { border-bottom: none; }
+    .data-table tr:hover td { background: var(--table-hover); }
+
+    /* WORKFLOW STEPS LIST */
+    .steps-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      margin: 1rem 0;
+    }
+    .step-item {
+      display: flex;
+      gap: 0.85rem;
+      background: var(--step-bg);
+      padding: 0.85rem 1rem;
+      border-radius: 6px;
+      border-left: 3px solid var(--step-border);
+    }
+    .step-num {
+      font-weight: 700;
+      color: var(--accent);
+      font-size: 0.95rem;
+      min-width: 60px;
+    }
+    .step-text {
+      flex: 1;
+      font-size: 0.9rem;
+      color: var(--text-main);
+    }
+
+    /* DATA LINEAGE FLOW CARDS */
+    .lineage-card {
+      background: var(--lineage-bg);
+      border: 1px solid var(--lineage-border);
+      border-radius: 6px;
+      padding: 0.85rem 1.15rem;
+      margin-top: 1rem;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr auto 1fr;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.85rem;
+    }
+    .lineage-box {
+      background: var(--bg-surface);
+      padding: 0.6rem;
+      border-radius: 4px;
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+    }
+    .lineage-box b { color: var(--accent); display: block; margin-bottom: 0.2rem; font-size: 0.75rem; text-transform: uppercase; }
+    .lineage-arrow { color: #64748b; font-weight: bold; font-size: 1.2rem; text-align: center; }
+
+    /* ALERTS / WARNINGS */
+    .alert-box {
+      border-radius: 6px;
+      padding: 0.85rem 1.15rem;
+      margin: 1rem 0;
+      font-size: 0.88rem;
+      display: flex;
+      gap: 0.75rem;
+      align-items: flex-start;
+    }
+    .alert-warning {
+      background: rgba(245, 124, 0, 0.12);
+      border: 1px solid rgba(245, 124, 0, 0.35);
+      color: #d97706;
+    }
+    .alert-danger {
+      background: rgba(211, 47, 47, 0.12);
+      border: 1px solid rgba(211, 47, 47, 0.35);
+      color: #dc2626;
+    }
+    .alert-info {
+      background: rgba(2, 132, 199, 0.12);
+      border: 1px solid rgba(2, 132, 199, 0.35);
+      color: #0284c7;
+    }
+
+    /* ACCORDION FAQ */
+    .faq-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      margin-bottom: 0.65rem;
+      overflow: hidden;
+    }
+    .faq-q {
+      padding: 0.85rem 1.15rem;
+      font-weight: 600;
+      color: var(--text-main);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--faq-header-bg);
+      transition: background 0.2s;
+    }
+    .faq-q:hover { background: var(--bg-card-hover); }
+    .faq-a {
+      padding: 1rem 1.15rem;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border-color);
+      display: none;
+      background: var(--faq-body-bg);
+      line-height: 1.6;
+    }
+    .faq-item.active .faq-a { display: block; }
+    .faq-icon { transition: transform 0.2s; }
+    .faq-item.active .faq-icon { transform: rotate(180deg); }
+
+    /* FOOTER */
+    footer {
+      background: var(--footer-bg);
+      border-top: 1px solid var(--footer-border);
+      padding: 2rem 1.5rem;
+      text-align: center;
+      color: var(--footer-text);
+      font-size: 0.85rem;
+      margin-top: auto;
+    }
+
+    /* FLOATING BACK TO TOP BUTTON */
+    .btn-back-to-top {
+      position: fixed;
+      bottom: 2rem;
+      right: 6.5rem;
+      background: #1e293b;
+      border: 1px solid var(--accent);
+      color: #fff;
+      padding: 0.65rem 1.1rem;
+      border-radius: 9999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(12px);
+      transition: all 0.25s ease;
+      z-index: 998;
+    }
+    .btn-back-to-top.visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+    .btn-back-to-top:hover {
+      background: var(--accent);
+      color: #0f172a;
+      box-shadow: 0 6px 20px rgba(56, 189, 248, 0.45);
+      transform: translateY(-2px);
+    }
+    @media (max-width: 768px) {
+      .btn-back-to-top {
+        right: 5.75rem;
+        padding: 0.5rem 0.8rem;
+        font-size: 0.75rem;
+      }
+    }
+
+    /* FLOATING CHATBOT WIDGET */
+    .chatbot-btn {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      width: 58px;
+      height: 58px;
+      background: linear-gradient(135deg, #0284c7, #2563eb);
+      color: #fff;
+      border: none;
+      border-radius: 50%;
+      cursor: pointer;
+      box-shadow: 0 4px 15px rgba(2, 132, 199, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      z-index: 999;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .chatbot-btn:hover {
+      transform: scale(1.08);
+      box-shadow: 0 6px 20px rgba(2, 132, 199, 0.7);
+    }
+    .chat-pulse {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: rgba(37, 99, 235, 0.4);
+      animation: pulse 2s infinite;
+      z-index: -1;
+    }
+    @keyframes pulse {
+      0% { transform: scale(1); opacity: 0.8; }
+      100% { transform: scale(1.5); opacity: 0; }
+    }
+
+    /* CHAT WINDOW */
+    .chat-window {
+      position: fixed;
+      bottom: 5.5rem;
+      right: 2rem;
+      width: 440px;
+      max-width: calc(100vw - 2.5rem);
+      height: 600px;
+      max-height: calc(100vh - 7rem);
+      background: var(--chat-win-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      box-shadow: var(--shadow-lg);
+      display: none;
+      flex-direction: column;
+      z-index: 1000;
+      overflow: hidden;
+    }
+    .chat-window.open { display: flex; }
+    .chat-header {
+      background: var(--chat-header-bg);
+      padding: 0.85rem 1rem;
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .chat-header-info {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .chat-status-dot {
+      width: 8px;
+      height: 8px;
+      background: #10b981;
+      border-radius: 50%;
+    }
+    .chat-header-title {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: #fff;
+    }
+    .chat-header-sub {
+      font-size: 0.72rem;
+      color: rgba(255, 255, 255, 0.85);
+    }
+    .chat-close-btn {
+      background: transparent;
+      border: none;
+      color: rgba(255, 255, 255, 0.85);
+      font-size: 1.2rem;
+      cursor: pointer;
+      padding: 0.2rem;
+    }
+    .chat-close-btn:hover { color: #fff; }
+
+    /* CHAT TABS */
+    .chat-tabs {
+      display: flex;
+      background: var(--chat-tabs-bg);
+      border-bottom: 1px solid var(--border-color);
+    }
+    .chat-tab-btn {
+      flex: 1;
+      padding: 9px 12px;
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.2s;
+    }
+    .chat-tab-btn:hover {
+      color: var(--text-main);
+      background: rgba(0, 0, 0, 0.04);
+    }
+    .chat-tab-btn.active {
+      color: var(--accent);
+      background: var(--chat-win-bg);
+      border-bottom: 2px solid var(--accent);
+    }
+    .chat-tab-content {
+      flex: 1;
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .chat-tab-content.active {
+      display: flex;
+    }
+
+    .chat-messages {
+      flex: 1;
+      padding: 1rem;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+    .chat-messages::-webkit-scrollbar { width: 5px; }
+    .chat-messages::-webkit-scrollbar-thumb { background: #374151; border-radius: 4px; }
+
+    .chat-msg {
+      max-width: 85%;
+      padding: 0.65rem 0.9rem;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      line-height: 1.45;
+      word-break: break-word;
+    }
+    .chat-msg-bot {
+      background: var(--chat-bot-msg-bg);
+      color: var(--chat-bot-msg-color);
+      align-self: flex-start;
+      border-bottom-left-radius: 2px;
+      border: 1px solid var(--chat-bot-msg-border);
+    }
+    .chat-msg-user {
+      background: #0284c7;
+      color: #fff;
+      align-self: flex-end;
+      border-bottom-right-radius: 2px;
+    }
+    .chat-msg-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      margin-top: 0.5rem;
+    }
+    .chat-chip {
+      background: var(--chat-chip-bg);
+      border: 1px solid var(--chat-chip-border);
+      color: var(--chat-chip-color);
+      padding: 0.25rem 0.6rem;
+      border-radius: 9999px;
+      font-size: 0.75rem;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .chat-chip:hover {
+      background: #0284c7;
+      border-color: #0284c7;
+      color: #fff;
+    }
+
+    .chat-input-area {
+      padding: 0.75rem;
+      background: var(--chat-input-area-bg);
+      border-top: 1px solid var(--border-color);
+      display: flex;
+      gap: 0.5rem;
+    }
+    .chat-input {
+      flex: 1;
+      background: var(--chat-input-bg);
+      border: 1px solid var(--chat-input-border);
+      color: var(--chat-input-color);
+      padding: 0.5rem 0.75rem;
+      border-radius: 6px;
+      font-size: 0.88rem;
+      outline: none;
+    }
+    .chat-input:focus { border-color: var(--accent); }
+    .chat-send-btn {
+      background: #0284c7;
+      color: #fff;
+      border: none;
+      padding: 0 1rem;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .chat-send-btn:hover { background: #0369a1; }
+
+    /* FEEDBACK TO GOOGLE SHEET TAB STYLES */
+    .sheet-form-container {
+      padding: 16px;
+      overflow-y: auto;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      background: var(--chat-win-bg);
+    }
+    .sheet-notice {
+      background: var(--lineage-bg);
+      border-left: 4px solid var(--accent);
+      padding: 10px 12px;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+    .form-group-item {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .form-group-item label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+    .form-group-item textarea,
+    .form-group-item input {
+      padding: 9px 12px;
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      font-size: 0.86rem;
+      background: var(--chat-input-bg);
+      color: var(--chat-input-color);
+      outline: none;
+      transition: border-color 0.2s;
+      font-family: inherit;
+    }
+    .form-group-item textarea:focus,
+    .form-group-item input:focus {
+      border-color: var(--accent);
+    }
+    .btn-submit-sheet {
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      color: #ffffff;
+      border: none;
+      padding: 11px 16px;
+      border-radius: 7px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.15s, opacity 0.2s;
+      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.35);
+      margin-top: 4px;
+    }
+    .btn-submit-sheet:hover {
+      opacity: 0.92;
+      transform: translateY(-1px);
+    }
+    .sheet-status-alert {
+      padding: 10px 12px;
+      border-radius: 6px;
+      font-size: 0.84rem;
+      display: none;
+      line-height: 1.4;
+    }
+    .sheet-status-alert.success {
+      background: rgba(16, 185, 129, 0.15);
+      color: #34d399;
+      border: 1px solid #059669;
+    }
+    .sheet-status-alert.error {
+      background: rgba(239, 68, 68, 0.15);
+      color: #f87171;
+      border: 1px solid #dc2626;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 992px) {
+      .main-container { flex-direction: column; }
+      .sidebar { width: 100%; height: auto; position: static; }
+      .pipeline-steps { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 640px) {
+      .navbar { flex-wrap: wrap; }
+      .nav-search { order: 3; max-width: 100%; width: 100%; margin-top: 0.5rem; }
+      .pipeline-steps { grid-template-columns: 1fr; }
+      .lineage-card { grid-template-columns: 1fr; }
+      .lineage-arrow { transform: rotate(90deg); margin: 0.2rem 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP NAVBAR -->
+  <header class="navbar">
+    <div class="brand-wrap">
+      <div class="brand-logo">ERP</div>
+      <div>
+        <div class="brand-title">CẨM NANG HỆ THỐNG MRP</div>
+        <div style="font-size: 0.75rem; color: var(--text-dim);">NEOBAGS ENTERPRISE V25.02</div>
+      </div>
+      <span class="brand-badge">Bản nội bộ</span>
+    </div>
+
+    <div class="nav-search">
+      <span class="nav-search-icon">🔍</span>
+      <input type="text" id="globalSearch" placeholder="Tìm kiếm chức năng, nút bấm, mã lỗi, tên cột... (Ctrl + K)">
+    </div>
+
+    <div class="nav-actions">
+      <span style="font-size: 0.8rem; color: var(--text-muted); font-family: monospace;" id="sysClock">00:00:00</span>
+      <button id="themeToggleBtn" class="btn-theme-toggle" aria-label="Chuyển đổi giao diện Sáng / Tối">
+        <span id="themeIcon">🌙</span> <span id="themeText">Giao diện Tối</span>
+      </button>
+      <a href="#pipeline" class="btn-portal">
+        <span>⚙️</span> Chu trình MRP
+      </a>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section class="hero">
+    <h1>CẨM NANG ĐIỆN TỬ VẬN HÀNH HỆ THỐNG MRP</h1>
+    <p>Tài liệu tra cứu trực quan và trợ lý ảo đơn giản dành cho Merchandiser, Kỹ thuật (BOM), Mua hàng, Quản lý Kho và Quản đốc Sản xuất xưởng may NEOBAGS.</p>
+  </section>
+
+  <!-- MAIN WRAPPER -->
+  <div class="main-container">
+    
+    <!-- SIDEBAR NAVIGATION -->
+    <aside class="sidebar">
+      <div class="sidebar-role-panel">
+        <div class="sidebar-role-header">
+          <span class="sidebar-title">⚡ Chọn phân hệ:</span>
+          <button type="button" class="btn-clear-role" id="sidebarResetRole" title="Xem tất cả">Tất cả</button>
+        </div>
+        <div class="sidebar-role-pills" id="sidebarRolePills">
+          <button class="role-pill active" data-role="all">⚡ Tất cả</button>
+          <button class="role-pill" data-role="merchandiser">💼 Đơn hàng</button>
+          <button class="role-pill" data-role="technical">📐 BOM / R&D</button>
+          <button class="role-pill" data-role="purchasing">🛒 Mua hàng</button>
+          <button class="role-pill" data-role="warehouse">📦 Kho</button>
+          <button class="role-pill" data-role="production">🏭 Chuyền may</button>
+          <button class="role-pill" data-role="admin">🛡️ Quản trị</button>
+        </div>
+        <div class="sidebar-filter-status" id="sidebarFilterStatus" style="display: none;">
+          <span id="filterBadgeText">Đang lọc: Merchandiser</span>
+          <button type="button" class="btn-reset-filter" id="btnResetFilter" title="Xem tất cả">✕</button>
+        </div>
+      </div>
+
+      <div class="sidebar-divider"></div>
+
+      <div class="sidebar-title">Mục lục nhanh</div>
+      <ul class="sidebar-nav" id="sidebarNav">
+        <li data-role="common"><a href="#pipeline" class="active">Chu trình MRP Khép kín</a></li>
+        <li data-role="technical purchasing warehouse admin"><a href="#sec-code-rm">1. Danh mục R/M (Code › RM)</a></li>
+        <li data-role="merchandiser admin"><a href="#sec-fg-order">2. Đơn hàng (Buyer Order)</a></li>
+        <li data-role="technical merchandiser admin"><a href="#sec-bom-list">3. Danh sách BOM (BOM-List)</a></li>
+        <li data-role="technical merchandiser admin"><a href="#sec-bom-manage">4. Định mức Chi tiết (BOM-Manage)</a></li>
+        <li class="sidebar-divider"></li>
+        <li data-role="purchasing warehouse merchandiser admin"><a href="#sec-manage-po">5. Tính toán Nhu cầu (Manage PO)</a></li>
+        <li data-role="purchasing warehouse merchandiser admin"><a href="#sec-po-status">6. Trạng thái Đơn mua (PO Status)</a></li>
+        <li data-role="warehouse purchasing admin"><a href="#sec-inbound">7. Nhập kho Vật tư (Inbound)</a></li>
+        <li data-role="warehouse admin"><a href="#sec-inventory">8. Quản lý Tồn kho (Inventory)</a></li>
+        <li data-role="warehouse production admin"><a href="#sec-outbound">9. Xuất kho Cấp phát (Outbound)</a></li>
+        <li class="sidebar-divider"></li>
+        <li data-role="production admin"><a href="#sec-schedule">10. Kế hoạch Chuyền (Schedule)</a></li>
+        <li data-role="production admin"><a href="#sec-dashboard">11. Giám sát Năng suất (DT1-DT8)</a></li>
+        <li data-role="production warehouse merchandiser admin"><a href="#sec-shipment">12. Xuất Hàng & Tồn F/G (Shipment & Stock)</a></li>
+        <li class="sidebar-divider"></li>
+        <li data-role="common"><a href="#sec-buttons">13. Bảng Quy chuẩn Nút bấm</a></li>
+        <li data-role="common"><a href="#sec-glossary">14. Từ điển Thuật ngữ MRP</a></li>
+        <li data-role="common"><a href="#sec-faq">15. Ma trận Xử lý Lỗi (FAQ)</a></li>
+      </ul>
+    </aside>
+
+    <!-- CONTENT BODY -->
+    <main class="content">
+
+      <!-- 1. PIPELINE INTERACTIVE DIAGRAM -->
+      <section class="pipeline-card" id="pipeline" data-role="common">
+        <div class="pipeline-title">
+          <span>🔄</span> Chu Trình Dữ Liệu Sản Xuất Khép Kín (End-to-End Pipeline)
+        </div>
+        <p style="font-size: 0.9rem; color: var(--text-muted);">
+          Dữ liệu trong hệ thống MRP liên kết chặt chẽ theo từng mắt xích. Hãy nhấp vào từng công đoạn bên dưới để chuyển nhanh đến tài liệu hướng dẫn chi tiết:
+        </p>
+        <div class="pipeline-steps">
+          <div class="pipe-step" onclick="location.href='#sec-code-rm'">
+            <div class="pipe-num">0</div>
+            <div class="pipe-name">Khai Báo R/M</div>
+            <div class="pipe-sub">Mã vật tư & đơn giá chuẩn</div>
+          </div>
+          <div class="pipe-step" onclick="location.href='#sec-fg-order'">
+            <div class="pipe-num">1</div>
+            <div class="pipe-name">Đơn Hàng (Order)</div>
+            <div class="pipe-sub">Tạo mã NEO PO# & sản lượng</div>
+          </div>
+          <div class="pipe-step" onclick="location.href='#sec-bom-list'">
+            <div class="pipe-num">2</div>
+            <div class="pipe-name">Định Mức (BOM)</div>
+            <div class="pipe-sub">BOM-List & BOM-Manage</div>
+          </div>
+          <div class="pipe-step" onclick="location.href='#sec-manage-po'">
+            <div class="pipe-num">3</div>
+            <div class="pipe-name">MRP Engine</div>
+            <div class="pipe-sub">Tính nhu cầu, trừ tồn & Make PO</div>
+          </div>
+          <div class="pipe-step" onclick="location.href='#sec-po-status'">
+            <div class="pipe-num">4</div>
+            <div class="pipe-name">PO Status</div>
+            <div class="pipe-sub">Theo dõi tiến độ NCC giao</div>
+          </div>
+          <div class="pipe-step" onclick="location.href='#sec-inbound'">
+            <div class="pipe-num">5</div>
+            <div class="pipe-name">Nhập Kho (Inbound)</div>
+            <div class="pipe-sub">Nhận hàng NCC & tăng tồn kho</div>
+          </div>
+          <div class="pipe-step" onclick="location.href='#sec-outbound'">
+            <div class="pipe-num">6</div>
+            <div class="pipe-name">Xuất Kho (Outbound)</div>
+            <div class="pipe-sub">Cấp phát vật tư cho chuyền may</div>
+          </div>
+          <div class="pipe-step" onclick="location.href='#sec-schedule'">
+            <div class="pipe-num">7</div>
+            <div class="pipe-name">Kế Hoạch (Schedule)</div>
+            <div class="pipe-sub">Xếp chuyền & In mã QR tem thẻ</div>
+          </div>
+          <div class="pipe-step" onclick="location.href='#sec-dashboard'">
+            <div class="pipe-num">8</div>
+            <div class="pipe-name">Giám Sát (DT1-DT8)</div>
+            <div class="pipe-sub">Theo dõi sản lượng từng giờ</div>
+          </div>
+          <div class="pipe-step" onclick="location.href='#sec-shipment'">
+            <div class="pipe-num">9</div>
+            <div class="pipe-name">Xuất Hàng (Shipment)</div>
+            <div class="pipe-sub">Packing List & Đóng container</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 1. SECTION: CODE R/M (DANH MỤC NGUYÊN PHỤ LIỆU GỐC) -->
+      <section class="module-section" id="sec-code-rm" data-role="technical purchasing warehouse admin">
+        <div class="module-header">
+          <div class="module-title-wrap">
+            <span class="module-tag">PHÂN HỆ CODE (MASTER DATA)</span>
+            <h2 class="module-title">Quản Lý Danh Mục Nguyên Phụ Liệu Gốc (Code › R/M)</h2>
+          </div>
+          <div class="breadcrumb-trail"><span class="breadcrumb-label">📁 Đường dẫn Menu:</span> CODE ▶ R/M</div>
+        </div>
+
+        <div class="submodule-card">
+          <div class="submodule-title">📌 Mục đích & Bối cảnh sử dụng</div>
+          <p class="submodule-desc">
+            Đây là <b>Từ điển Master Data nguyên phụ liệu dùng chung cho toàn bộ nhà máy</b>. Bất kỳ loại vải chính, vải lót, chỉ may, khóa kéo, nhãn mác, băng dính hay thùng carton nào <b>trước khi được đưa vào Định mức BOM hoặc Đặt mua</b> đều phải được khai báo mã chuẩn tại màn hình này.
+          </p>
+
+          <div class="alert-box alert-info">
+            <span>💡</span>
+            <div>
+              <b>QUY TẮC PHÂN NHÓM VẬT TƯ (CATEGORY CODE):</b><br>
+              • <code>F (Fabric)</code>: Tất cả các loại vải chính, vải lót, vải phối, lưới, mút xốp eva.<br>
+              • <code>T (Trim)</code>: Phụ liệu may mặc (Dây kéo, đầu khóa kéo, băng nhám dính Velcro, chỉ may, nút bấm, móc kim loại, dây dệt quai túi).<br>
+              • <code>P (Packing)</code>: Vật tư đóng gói (Thùng carton, túi nilon PE/PP, hạt hút ẩm Silica gel, băng keo niêm phong, nhãn mã vạch barcode).<br>
+              • <code>O (Other)</code>: Các loại hóa chất phụ trợ, dầu máy, keo dán, vật tư tiêu hao phụ xưởng cắt/may.
+            </div>
+          </div>
+
+          <div class="submodule-title">🎛️ Bảng giải thích các nút bấm & công cụ trên màn hình CODE › R/M</div>
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Tên Nút Bấm</th>
+                  <th>Màu Sắc</th>
+                  <th>Vị Trí</th>
+                  <th>Chức Năng Nghiệp Vụ</th>
+                  <th>Khi Nào Cần Bấm?</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><span class="btn-badge btn-success">+ Add R/M</span></td>
+                  <td>Xanh lá</td>
+                  <td>Thanh công cụ</td>
+                  <td>Mở popup khai báo 01 mã nguyên phụ liệu mới vào từ điển</td>
+                  <td>Khi có mã vải, phụ liệu mới về xưởng chưa từng có trong hệ thống.</td>
+                </tr>
+                <tr>
+                  <td><span class="btn-badge btn-primary">UPLOAD EXCEL</span></td>
+                  <td>Xanh dương</td>
+                  <td>Thanh công cụ</td>
+                  <td>Nạp danh sách hàng loạt nguyên phụ liệu từ file Excel</td>
+                  <td>Khi nhận dự án mới cần nhập hàng trăm mã phụ liệu cùng lúc vào Master Data.</td>
+                </tr>
+                <tr>
+                  <td><span class="btn-badge btn-warning">Template R/M</span></td>
+                  <td>Vàng cam</td>
+                  <td>Thanh công cụ</td>
+                  <td>Tải file mẫu Excel chuẩn để điền dữ liệu R/M</td>
+                  <td>Trước khi bấm UPLOAD EXCEL, tải file mẫu này về để điền đúng định dạng cột.</td>
+                </tr>
+                <tr>
+                  <td><span class="btn-badge btn-warning">D/L Excel</span></td>
+                  <td>Vàng cam</td>
+                  <td>Thanh công cụ</td>
+                  <td>Xuất toàn bộ từ điển danh mục R/M ra tệp Excel</td>
+                  <td>Dùng khi cần gửi bảng tra cứu mã vật tư cho phòng Mua hàng hoặc Kỹ thuật.</td>
+                </tr>
+                <tr>
+                  <td><span class="btn-badge btn-info">EDIT</span></td>
+                  <td>Xanh ngọc / Cyan</td>
+                  <td>Từng dòng vật tư</td>
+                  <td>Mở popup chỉnh sửa thông tin kỹ thuật, quy cách hoặc đơn giá chuẩn</td>
+                  <td>Khi cần sửa Tên, Đơn vị tính (YDS/M/PCS), Nhà cung cấp hoặc Standard Price.</td>
+                </tr>
+                <tr>
+                  <td><span class="btn-badge btn-danger">DEL</span></td>
+                  <td>Đỏ</td>
+                  <td>Từng dòng vật tư</td>
+                  <td>Xóa mã nguyên phụ liệu khỏi hệ thống</td>
+                  <td>Chỉ xóa được khi mã R/M này <b>chưa từng được đưa vào bất kỳ BOM nào</b>.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="submodule-title">📋 Cấu trúc thông tin bắt buộc khi khai báo mã R/M mới</div>
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Tên Trường</th>
+                  <th>Bắt Buộc</th>
+                  <th>Ý Nghĩa Nghiệp Vụ & Quy Chuẩn</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><code>Category</code></td><td>Có</td><td>Chọn F (Fabric), T (Trim), P (Packing) hoặc O (Other).</td></tr>
+                <tr><td><code>R/M Code</code></td><td>Có</td><td>Mã định danh duy nhất (VD: <code>RMF-00124</code>, <code>RMT-00512</code>, <code>RMP-00031</code>). Không được trùng lặp.</td></tr>
+                <tr><td><code>R/M Name</code></td><td>Có</td><td>Tên tiếng Anh kỹ thuật của vật tư (VD: <i>Polyester 600D PU2 Coating, Nylon Coil Zipper #5</i>).</td></tr>
+                <tr><td><code>Specification</code></td><td>Có</td><td>Quy cách chi tiết (Khổ rộng 58", Độ dày dệt, Kích thước răng khóa, Trọng lượng gsm...).</td></tr>
+                <tr><td><code>Color / Color Code</code></td><td>Tùy chọn</td><td>Tên màu hoặc mã màu Pantone/Colorway chỉ định của khách hàng.</td></tr>
+                <tr><td><code>Unit</code></td><td>Có</td><td>Đơn vị đo lường chuẩn: <b>YDS</b> (Yard), <b>M</b> (Mét), <b>PCS</b> (Cái/Chiếc), <b>CON</b> (Cuộn chỉ), <b>SET</b>, <b>ROLL</b>.</td></tr>
+                <tr><td><code>Standard Price (USD)</code></td><td>Có</td><td>Đơn giá tiêu chuẩn quy đổi ra USD để hệ thống tự động định giá tổng tài sản kho (Inventory Valuation).</td></tr>
+                <tr><td><code>Supplier</code></td><td>Tùy chọn</td><td>Nhà cung cấp mặc định hoặc đối tác sản xuất vật tư đó.</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="submodule-title">🔄 Nguồn gốc dữ liệu & Điểm chuyển tiếp</div>
+          <div class="lineage-card">
+            <div class="lineage-box">
+              <b>Nguồn dữ liệu vào:</b>
+              Bảng quy cách kỹ thuật từ Buyer (Spec Sheet) hoặc Báo giá của Nhà cung cấp (Quotation).
+            </div>
+            <div class="lineage-arrow">➔</div>
+            <div class="lineage-box">
+              <b>Xử lý tại CODE › R/M:</b>
+              Cấp phát mã R/M chuẩn, quy chuẩn Đơn vị tính và Đơn giá tiêu chuẩn (USD).
+            </div>
+            <div class="lineage-arrow">➔</div>
+            <div class="lineage-box">
+              <b>Chuyển tiếp đến:</b>
+              <code>F/G › BOM-Manage</code> (Kỹ thuật chọn mã R/M đưa vào định mức) & <code>MATERIAL › Manage PO</code> (Mua hàng).
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. SECTION: F/G BUYER ORDER -->
+      <section class="module-section" id="sec-fg-order" data-role="merchandiser admin">
+        <div class="module-header">
+          <div class="module-title-wrap">
+            <span class="module-tag">PHÂN HỆ F/G</span>
+            <h2 class="module-title">Quản Lý Đơn Hàng Khách Hàng (Buyer Order)</h2>
+          </div>
+          <div class="breadcrumb-trail"><span class="breadcrumb-label">📁 Đường dẫn Menu:</span> F/G ▶ Buyer order</div>
+        </div>
+
+        <div class="submodule-card">
+          <div class="submodule-title">📌 Mục đích & Bối cảnh sử dụng</div>
+          <p class="submodule-desc">
+            Tiếp nhận đơn hàng chính thức từ khách hàng quốc tế, phát hành mã định danh sản xuất nội bộ <b>NEO PO#</b>, theo dõi số lượng đặt hàng, số lượng đã đóng gói, tồn kho thành phẩm và tiến độ xuất container.
+          </p>
+
+          <div class="submodule-title">🎛️ Bảng giải thích chi tiết các nút bấm chức năng</div>
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Tên Nút Bấm</th>
+                  <th>Màu Sắc Thực Tế</th>
+                  <th>Chức Năng Nghiệp Vụ</th>
+                  <th>Khi Nào Cần Bấm?</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><span class="btn-badge btn-success">+ Add PO</span></td>
+                  <td>Xanh lá</td>
+                  <td>Mở cửa sổ nhập thủ công đơn hàng mới</td>
+                  <td>Khi có hợp đồng hoặc PO mới từ khách hàng cần tạo đơn lẻ</td>
+                </tr>
+                <tr>
+                  <td><span class="btn-badge btn-primary">Add PO (Excel)</span></td>
+                  <td>Xanh dương</td>
+                  <td>Nhập hàng loạt đơn hàng từ file bảng tính Excel</td>
+                  <td>Khi nhận file tổng hợp nhiều mã PO/Hợp đồng từ Buyer</td>
+                </tr>
+                <tr>
+                  <td><span class="btn-badge btn-warning">Template</span></td>
+                  <td>Vàng cam</td>
+                  <td>Tải file Excel mẫu đơn hàng trắng về máy tính</td>
+                  <td>Khi cần file mẫu chuẩn để chuẩn bị dữ liệu trước khi import</td>
+                </tr>
+                <tr>
+                  <td><span class="btn-badge btn-dark">Search</span></td>
+                  <td>Xám đen</td>
+                  <td>Tìm kiếm đơn hàng theo từ khóa đa trường</td>
+                  <td>Khi tra cứu nhanh theo mã NEO PO#, Style, Buyer, Color</td>
+                </tr>
+                <tr>
+                  <td><span class="btn-badge btn-info">⚙️ btnDisplayUI</span></td>
+                  <td>Xanh ngọc</td>
+                  <td>Tùy biến bật/tắt các cột hiển thị trên bảng dữ liệu</td>
+                  <td>Khi cần thu gọn màn hình để tập trung vào các chỉ số cốt lõi</td>
+                </tr>
+                <tr>
+                  <td><span class="btn-badge btn-warning">D/L AR</span></td>
+                  <td>Vàng cam</td>
+                  <td>Kết xuất báo cáo tiến độ và công nợ các đơn được chọn</td>
+                  <td>Khi đối soát tiến độ xuất hàng với bộ phận Kế toán</td>
+                </tr>
+                <tr>
+                  <td><span class="btn-badge btn-danger">DEL</span></td>
+                  <td>Đỏ</td>
+                  <td>Xóa đơn hàng khỏi hệ thống</td>
+                  <td>Chỉ bấm khi tạo nhầm PO (Chưa phát sinh BOM hay Đơn mua vật tư)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="submodule-title">📋 Quy trình 4 bước nhập đơn hàng chuẩn xác</div>
+          <ul class="steps-list">
+            <li class="step-item">
+              <span class="step-num">BƯỚC 1:</span>
+              <div class="step-text">Bấm nút <span class="btn-badge btn-success">+ Add PO</span> để mở hộp thoại Basic PO Information.</div>
+            </li>
+            <li class="step-item">
+              <span class="step-num">BƯỚC 2:</span>
+              <div class="step-text">Khai báo thông tin đơn hàng: Chọn Buyer (Khách hàng), nhập <b>NEO PO #</b> (Mã nội bộ), Buyer PO #, PIC (Nhân viên phụ trách), Order Date, và Buyer ETD (Ngày hẹn giao).</div>
+            </li>
+            <li class="step-item">
+              <span class="step-num">BƯỚC 3:</span>
+              <div class="step-text">Nhập danh sách mã hàng trong đơn: Style Code, Style Name, Color, Season, Số lượng đặt (<b>ORDER QTY</b>), Giá xuất FOB hoặc giá gia công CMT.</div>
+            </li>
+            <li class="step-item">
+              <span class="step-num">BƯỚC 4:</span>
+              <div class="step-text">Bấm <b>SAVE</b> để ghi nhận đơn hàng. Đơn hàng sẽ xuất hiện trên bảng với trạng thái ACTIVE.</div>
+            </li>
+          </ul>
+
+          <div class="lineage-card">
+            <div class="lineage-box">
+              <b>Nguồn dữ liệu vào:</b>
+              Hợp đồng mua bán / Tech Pack / PO Sheet từ Buyer quốc tế (JW, HS, DJ...).
+            </div>
+            <div class="lineage-arrow">➔</div>
+            <div class="lineage-box">
+              <b>Xử lý tại màn hình:</b>
+              Khởi tạo mã đơn hàng `NEO PO#`, chốt sản lượng đặt, ngày ETD và giá.
+            </div>
+            <div class="lineage-arrow">➔</div>
+            <div class="lineage-box">
+              <b>Chuyển tiếp đến:</b>
+              `F/G › BOM-Manage` (Lập định mức) & `MATERIAL › Manage PO` (Chạy MRP).
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. SECTION: F/G BOM-LIST (DANH SÁCH ĐỊNH MỨC VẬT TƯ) -->
+      <section class="module-section" id="sec-bom-list" data-role="technical merchandiser admin">
+        <div class="module-header">
+          <div class="module-title-wrap">
+            <span class="module-tag">PHÂN HỆ F/G</span>
+            <h2 class="module-title">Danh Sách Định Mức Vật Tư (BOM-List)</h2>
+          </div>
+          <div class="breadcrumb-trail"><span class="breadcrumb-label">📁 Đường dẫn Menu:</span> F/G ▶ BOM-List</div>
+        </div>
+
+        <div class="submodule-card">
+          <div class="submodule-title">📌 Mục đích & Bối cảnh sử dụng</div>
+          <p class="submodule-desc">
+            Màn hình <b>F/G ▶ BOM-List</b> là trung tâm điều phối và quản lý toàn bộ các bảng định mức vật tư sản phẩm. Tại đây, phòng Kỹ thuật / R&D và Merchandiser có thể tra cứu nhanh BOM theo mã Style, quản lý các phiên bản sửa đổi (Revision), tải lên hàng loạt bảng BOM qua file Excel (Upload BOM) hoặc mở giao diện chi tiết bằng nút <b>MANAGE</b>.
+          </p>
+
+          <div class="submodule-title">🎛️ Bảng giải thích chi tiết các nút bấm trên màn hình BOM-List</div>
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Tên Nút Bấm</th>
+                  <th>Màu Sắc Thực Tế</th>
+                  <th>Vị Trí</th>
+                  <th>Chức Năng Nghiệp Vụ</th>
+                  <th>Khi Nào Cần Bấm?</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><span class="btn-badge btn-success">Upload BOM</span></td>
+                  <td>Xanh lá</td>
+                  <td>Thanh công cụ</td>
+                  <td>Tải file Excel định mức kỹ thuật lên hệ thống để tạo hoặc cập nhật BOM hàng loạt</td>
+                  <td>Khi phòng Kỹ thuật/R&D đã lập xong định mức trên file Excel và muốn nạp nhanh vào phần mềm thay vì nhập từng dòng.</td>
+                </tr>
+                <tr>
+                  <td><span class="btn-badge btn-warning">Template BOM</span></td>
+                  <td>Vàng cam</td>
+                  <td>Thanh công cụ</td>
+                  <td>Tải file Excel mẫu BOM tiêu chuẩn trắng có đầy đủ tiêu đề cột</td>
+                  <td>Bắt buộc tải về trước khi làm file Upload BOM để đảm bảo khớp 100% định dạng cột của hệ thống.</td>
+                </tr>
+                <tr>
+                  <td><span class="btn-badge btn-warning">D/L</span></td>
+                  <td>Vàng cam</td>
+                  <td>Tiêu đề cột tác vụ</td>
+                  <td>Xuất các bản ghi BOM đã tick chọn ra file Excel</td>
+                  <td>Khi cần trích xuất bảng tổng hợp BOM gửi cho Buyer hoặc phòng Mua hàng tham khảo.</td>
+                </tr>
+                <tr>
+                  <td><span class="btn-badge btn-danger">DEL</span></td>
+                  <td>Đỏ</td>
+                  <td>Tiêu đề cột tác vụ</td>
+                  <td>Xóa các bản ghi BOM đã tick chọn khỏi danh sách</td>
+                  <td>Chỉ dùng khi muốn dọn dẹp các bản ghi BOM nháp sai hoặc không còn sử dụng (chưa phát sinh đơn mua hàng).</td>
+                </tr>
+                <tr>
+                  <td><span class="btn-badge btn-info">MANAGE</span></td>
+                  <td>Xanh ngọc / Cyan</td>
+                  <td>Cuối mỗi dòng BOM</td>
+                  <td><b>Mở trực tiếp màn hình biên tập chi tiết định mức BOM-Manage</b></td>
+                  <td>Bấm để xem và hiệu chỉnh chi tiết từng loại vải, phụ liệu, định mức CONS và đơn giá của mã hàng đó.</td>
+                </tr>
+                <tr>
+                  <td><span class="btn-badge btn-dark">Search</span></td>
+                  <td>Xám đen</td>
+                  <td>Thanh công cụ</td>
+                  <td>Lọc danh sách BOM theo Buyer, Style Code, Style Name hoặc Season</td>
+                  <td>Khi cần tìm nhanh bảng định mức của một mã hàng cụ thể trong hàng ngàn mã sản phẩm.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="submodule-title">📋 Cấu trúc thông tin hiển thị trên bảng BOM-List</div>
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Tên Cột</th>
+                  <th>Ý Nghĩa Nghiệp Vụ & Dấu Vết Lịch Sử</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><code>LAST MODIFIED</code></td><td>Thời điểm cập nhật bảng BOM gần nhất (Ngày/Giờ).</td></tr>
+                <tr><td><code>USER ID / USER NAME / GROUP</code></td><td>Định danh tài khoản và phòng ban của nhân sự thực hiện chỉnh sửa gần nhất.</td></tr>
+                <tr><td><code>BUYER</code></td><td>Tên khách hàng quốc tế sở hữu mã hàng (JW, HS, DJ, PungKook...).</td></tr>
+                <tr><td><code>STYLE CODE / STYLE NAME</code></td><td>Mã kiểu dáng thiết kế và Tên gọi thương mại của balo/túi xách.</td></tr>
+                <tr><td><code>COLOR NAME</code></td><td>Tên phối màu của mẫu túi (Black, Navy, Camo...).</td></tr>
+                <tr><td><code>REVISION</code></td><td><b>Phiên bản định mức kỹ thuật:</b> <code>V_1</code> (Bản đầu), <code>V_2</code> (Điều chỉnh sau may mẫu), <code>FINAL</code> (Bản chốt sản xuất đại trà).</td></tr>
+                <tr><td><code>REMARK</code></td><td>Ghi chú kỹ thuật về đặc tính công nghệ may hoặc yêu cầu đặc biệt của khách hàng.</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- IMPORT BOM & BOM PREVIEW WORKFLOW -->
+          <div class="submodule-title">📥 QUY TRÌNH IMPORT FILE BOM & HƯỚNG DẪN THAO TÁC TRÊN GIAO DIỆN XEM TRƯỚC (BOM PREVIEW)</div>
+          
+          <div class="scenario-box">
+            <span class="scenario-title">👉 CÁC BƯỚC THAO TÁC KHI TẢI FILE BOM & XỬ LÝ TRÊN GIAO DIỆN XEM TRƯỚC:</span>
+            <ul class="steps-list">
+              <li class="step-item">
+                <span class="step-num">BƯỚC 1:</span>
+                <div class="step-text">
+                  <b>Chuẩn bị tệp tải lên:</b> Bấm nút màu vàng cam <span class="btn-badge btn-warning">Template BOM</span> trên thanh công cụ để tải file mẫu Excel trắng tiêu chuẩn về máy tính. Điền chính xác các thông tin: Mã khách hàng <code>Buyer</code>, Mã kiểu dáng <code>Style Code</code>, Tên sản phẩm <code>Style Name</code>, Tên phối màu <code>Color</code>, Phiên bản <code>Revision</code> (V_1, V_2, FINAL...), danh mục mã vật tư <code>R/M Code</code>, định mức tiêu hao <code>Cons</code>, đơn vị tính <code>Unit</code>, đơn giá <code>U/Price</code> và loại tiền <code>Currency</code>. Lưu lại file.
+                </div>
+              </li>
+              <li class="step-item">
+                <span class="step-num">BƯỚC 2:</span>
+                <div class="step-text">
+                  <b>Tải tệp lên hệ thống:</b> Tại màn hình <code>F/G ▶ BOM-List</code>, nhấn nút màu xanh lá <span class="btn-badge btn-success">Upload BOM</span> trên thanh công cụ. Trong hộp thoại mở tệp của trình duyệt, chọn file Excel vừa chuẩn bị và bấm <b>Open</b>.
+                </div>
+              </li>
+              <li class="step-item">
+                <span class="step-num">BƯỚC 3:</span>
+                <div class="step-text">
+                  <b>Giao diện Xem Trước (BOM Preview) xuất hiện:</b> Hệ thống tự động phân tích cú pháp (parse) file Excel và mở cửa sổ <b>BOM Preview / Verification Table</b>. Giao diện này hiển thị ở chế độ <b>Chỉ xem đối soát (Read-only Preview)</b> để bạn kiểm tra toàn diện dữ liệu định mức trước khi ghi vào cơ sở dữ liệu:
+                  <ul style="margin: 0.35rem 0 0 1.2rem; font-size: 0.88rem; line-height: 1.6;">
+                    <li><b>Thông tin chung (Header Info):</b> Hiển thị <code>Buyer</code>, <code>Style Code</code>, <code>Style Name</code>, <code>Color</code> và phiên bản <code>Revision</code>.</li>
+                    <li><b>Bảng danh mục vật tư chi tiết:</b> Hiển thị toàn bộ các dòng nguyên phụ liệu cùng định mức <code>CONS</code>, đơn vị tính <code>UNIT</code>, đơn giá <code>U/PRICE</code>, nhà cung cấp <code>SUPPLIER</code>.</li>
+                    <li><b>Cột đối chiếu mã vật tư (R/M Matching Status):</b> Hiển thị trạng thái kiểm tra đối soát với Danh mục gốc <code>CODE ▶ R/M</code>.</li>
+                  </ul>
+                </div>
+              </li>
+              <li class="step-item">
+                <span class="step-num">BƯỚC 4:</span>
+                <div class="step-text">
+                  <b>Đối soát chi tiết định mức & Lưu ý về chỉnh sửa:</b><br>
+                  <span style="color: #fbbf24; font-weight: 600;">⚠️ Quy tắc hệ thống:</span> Giao diện xem trước <b>KHÔNG cho phép chỉnh sửa trực tiếp (No inline editing)</b> trên các ô dữ liệu. Bảng preview chỉ dùng để kiểm tra tính hợp lệ.<br>
+                  Người dùng tiến hành đối soát kỹ:
+                  <ul style="margin: 0.35rem 0 0 1.2rem; font-size: 0.88rem; line-height: 1.6;">
+                    <li><b>Thông tin chung:</b> Rà soát <code>Buyer</code>, <code>Style Code</code>, <code>Style Name</code>, <code>Color</code> và phiên bản <code>Revision</code> (đúng mã hàng, tránh ghi đè nhầm bản cũ).</li>
+                    <li><b>Danh mục vật tư & Định mức CONS:</b> Soát đủ các dòng vải (Fabric), phụ liệu (Trim), đóng gói (Packing). Kiểm tra kỹ số thập phân tại cột <code>CONS</code> (tránh lỗi lệch dấu chấm/phẩy của Excel).</li>
+                    <li><b>Đơn giá & Loại tiền:</b> Kiểm tra cột <code>U/PRICE</code> và <code>CURRENCY</code> (USD/VND).</li>
+                  </ul>
+                </div>
+              </li>
+              <li class="step-item">
+                <span class="step-num">BƯỚC 5:</span>
+                <div class="step-text">
+                  <b>Kiểm tra cột Trạng thái R/M & Nạp lại file khác ngay trong giao diện xem trước:</b>
+                  <ul style="margin: 0.35rem 0 0 1.2rem; font-size: 0.88rem; line-height: 1.6;">
+                    <li><span style="color: #4ade80; font-weight: bold;">🟢 Dòng báo MATCH / KHỚP (Màu xanh):</span> Mã <code>R/M Code</code> đã tồn tại chuẩn trong Danh mục gốc Master Data (<code>CODE ▶ R/M</code>), hợp lệ và sẵn sàng import.</li>
+                    <li><span style="color: #f87171; font-weight: bold;">🔴 Dòng báo NOT MATCH / NOT FOUND (Màu đỏ cảnh báo):</span> Mã vật tư trong file Excel chưa từng được khai báo trong hệ thống hoặc bị gõ sai ký tự.</li>
+                    <li><b>🔁 Không cần nhấn Cancel – Có thể chọn nạp lại file khác ngay tại đây:</b> Nếu phát hiện sai số liệu, nhầm file hoặc có mã vật tư báo đỏ, bạn <b>không cần thiết phải nhấn Cancel để thoát ra</b>. Chỉ cần sửa lại file Excel trên máy (hoặc sang <code>CODE ▶ R/M</code> khai báo mã mới), sau đó dùng nút/ô chọn tệp có sẵn ngay trên giao diện xem trước để <b>chọn và import lại ngay 1 file Excel khác</b>. Hệ thống sẽ tự động nạp lại và làm mới toàn bộ bảng preview tức thì.</li>
+                  </ul>
+                </div>
+              </li>
+              <li class="step-item">
+                <span class="step-num">BƯỚC 6:</span>
+                <div class="step-text">
+                  <b>Chốt ghi nhận chính thức:</b><br>
+                  • Sau khi đã đối chiếu chuẩn xác 100% và tất cả các dòng đều đạt trạng thái MATCH, <b>nhấn nút màu xanh lá <span class="btn-badge btn-success">SAVE</span> / <span class="btn-badge btn-success">IMPORT</span></b> trên giao diện xem trước để hệ thống ghi nhận bảng BOM chính thức vào CSDL.<br>
+                  • Chỉ sử dụng nút <span class="btn-badge btn-secondary">CANCEL</span> khi bạn muốn hủy bỏ hoàn toàn phiên làm việc import này.
+                </div>
+              </li>
+            </ul>
+
+            <!-- NEXT STEPS AFTER BOM PREVIEW SAVE -->
+            <div class="post-action-box">
+              <span class="action-title-green">🔔 SAU KHI NHẤN NÚT "SAVE" TRÊN GIAO DIỆN XEM TRƯỚC BOM, BẠN CẦN LÀM GÌ TIẾP THEO?</span>
+              <ol style="margin-left: 1.3rem; font-size: 0.88rem; line-height: 1.6;">
+                <li><b>Xác nhận trạng thái thông báo:</b> Màn hình sẽ hiển thị popup thông báo xác nhận thành công <i>"BOM Uploaded Successfully!"</i> và tự động đóng giao diện xem trước.</li>
+                <li><b>Đối soát tại bảng danh sách BOM-List:</b>
+                  <ul>
+                    <li>Tại ô tìm kiếm, gõ mã Style vừa upload để lọc nhanh.</li>
+                    <li>Kiểm tra bản ghi BOM mới xuất hiện với đúng phiên bản <code>REVISION</code>, thời gian <code>LAST MODIFIED</code> và tên tài khoản của bạn tại cột <code>USER NAME</code>.</li>
+                  </ul>
+                </li>
+                <li><b>Kiểm tra chuyên sâu bằng nút MANAGE:</b>
+                  <ul>
+                    <li>Nhấn nút màu xanh ngọc <span class="btn-badge btn-info">MANAGE</span> ở cuối dòng BOM vừa tạo để mở màn hình <code>F/G ▶ BOM-Manage</code>.</li>
+                    <li>Rà soát lại danh mục R/M, đơn giá, nhà cung cấp và tổng giá thành CMT/FOB của sản phẩm.</li>
+                  </ul>
+                </li>
+                <li><b>Chuyển tiếp sang chu trình tính toán MRP:</b>
+                  <ul>
+                    <li>Thông báo cho phòng Mua hàng (Purchasing) và Merchandiser biết định mức BOM của mã Style đã sẵn sàng.</li>
+                    <li>Mở phân hệ <code>MATERIAL ▶ Manage PO</code> để động cơ MRP tính toán nhu cầu đặt mua nguyên phụ liệu theo sản lượng của đơn hàng.</li>
+                  </ul>
+                </li>
+              </ol>
+            </div>
+          </div>
+
+          <div class="submodule-title">🔄 Nguồn gốc dữ liệu & Điểm chuyển tiếp</div>
+          <div class="lineage-card">
+            <div class="lineage-box">
+              <b>Nguồn dữ liệu vào:</b>
+              Nhập thủ công hoặc tải lên qua nút <b>Upload BOM</b> từ file mẫu Excel phòng Kỹ thuật / R&D.
+            </div>
+            <div class="lineage-arrow">➔</div>
+            <div class="lineage-box">
+              <b>Xử lý tại BOM-List:</b>
+              Quản lý danh sách, kiểm soát phiên bản Revision, bấm nút <b>MANAGE</b> để vào biên tập chi tiết.
+            </div>
+            <div class="lineage-arrow">➔</div>
+            <div class="lineage-box">
+              <b>Chuyển tiếp đến:</b>
+              <code>F/G › BOM-Manage</code> (Chỉnh sửa chi tiết R/M) & <code>MATERIAL › Manage PO</code> (Tính nhu cầu MRP).
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. SECTION: F/G BOM-MANAGE (CHI TIẾT ĐỊNH MỨC) -->
+      <section class="module-section" id="sec-bom-manage" data-role="technical merchandiser admin">
+        <div class="module-header">
+          <div class="module-title-wrap">
+            <span class="module-tag">PHÂN HỆ F/G</span>
+            <h2 class="module-title">Quản Lý Chi Tiết Định Mức Kỹ Thuật (BOM-Manage)</h2>
+          </div>
+          <div class="breadcrumb-trail"><span class="breadcrumb-label">📁 Đường dẫn Menu:</span> F/G ▶ BOM-Manage</div>
+        </div>
+
+        <div class="submodule-card">
+          <div class="submodule-title">📌 Mục đích & Bản chất nghiệp vụ</div>
+          <p class="submodule-desc">
+            Khai báo chi tiết 100% nguyên phụ liệu (R/M) để sản xuất ra 1 sản phẩm túi xách/balo: Vải chính (Fabric), Vải lót, Khóa kéo, Đầu kéo (Trim), Thùng carton, Bao nilon (Packing)... Định mức này là căn cứ tối thượng để hệ thống tính toán nhu cầu mua hàng.
+          </p>
+
+          <!-- CHECKBOX EDIT CALLOUT -->
+          <div class="alert-box alert-info" style="border-left: 4px solid #38bdf8;">
+            <span>🔒</span>
+            <div>
+              <b style="font-size: 1rem; color: #38bdf8;">CÔNG TẮC BIÊN TẬP: CHECKBOX [ ] EDIT (Cực kỳ quan trọng)</b><br>
+              Để chống vô tình sửa sai định mức kỹ thuật hoặc giá mua, <b>mặc định hệ thống khóa 100% bảng BOM ở chế độ Chỉ Xem (Read-only)</b>.<br>
+              Người dùng <b>BẮT BUỘC PHẢI TICK VÀO CHECKBOX <code>EDIT</code></b> (nằm trên thanh Toolbar đầu trang, cạnh nút <i>D/L BOM</i>) để mở khóa giao diện:
+              <ul style="margin: 0.4rem 0 0 1.2rem; font-size: 0.88rem; line-height: 1.5;">
+                <li><b>Xuất hiện 2 nút điều khiển:</b> Nút màu xanh lá <b>✔ SAVE</b> (để lưu vào CSDL) và nút màu xám <b>CANCEL</b> (để hủy bỏ thay đổi). Các nút xem thông thường tạm thời ẩn đi.</li>
+                <li><b>Mở khóa chỉnh sửa trực tiếp (Inline Editing):</b> Cho phép click trực tiếp vào số để sửa tại cột <b>CONS</b> (Định mức tiêu hao), <b>U/PRICE</b> (Đơn giá), <b>CURRENCY</b> (Tiền tệ) và <b>REMARK (BOM)</b>.</li>
+                <li><b>Kích hoạt công cụ Thêm / Xóa:</b> Xuất hiện nút xanh lá <b>+ Add R/M</b> để tra cứu thêm vật tư; xuất hiện cột <b>DEL</b> ngoài cùng gồm nút đỏ <b>DEL</b>, checkbox tiêu đề <code>chkAllItem</code> (chọn tất cả dòng) và các checkbox con <code>chkItem</code> ở từng dòng để xóa các dòng vật tư không dùng.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="alert-box alert-warning">
+            <span>⚠️</span>
+            <div>
+              <b>LƯU Ý:</b> Mọi chỉnh sửa vật tư trong BOM chỉ có hiệu lực khi bạn bấm nút <b>✔ SAVE</b> màu xanh lá trên đầu trang. Nếu rời khỏi màn hình hoặc bấm CANCEL mà chưa bấm SAVE, dữ liệu sẽ bị hủy và không được đồng bộ sang phân hệ Mua hàng (Manage PO)!
+            </div>
+          </div>
+
+          <div class="submodule-title">🎛️ Bảng giải thích các nút bấm & checkbox trên màn hình BOM-Manage</div>
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Tên Nút Bấm / Checkbox</th>
+                  <th>Màu Sắc Thực Tế</th>
+                  <th>Chức Năng Nghiệp Vụ</th>
+                  <th>Khi Nào Cần Bấm?</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><b>Checkbox [ ] EDIT</b></td>
+                  <td>Ô checkbox viền xanh</td>
+                  <td><b>Công tắc mở khóa toàn bộ bảng BOM sang chế độ chỉnh sửa (Edit Mode)</b></td>
+                  <td><b>Bắt buộc tick đầu tiên</b> khi cần sửa số định mức CONS, sửa đơn giá, thêm hoặc xóa vật tư.</td>
+                </tr>
+                <tr>
+                  <td><span class="btn-badge btn-success">✔ SAVE</span></td>
+                  <td>Xanh lá (Icon check)</td>
+                  <td>Lưu toàn bộ danh mục và định mức vật tư vừa cập nhật vào CSDL</td>
+                  <td>Xuất hiện khi tick EDIT. Bắt buộc bấm sau mỗi lần thêm/sửa định mức tiêu hao.</td>
+                </tr>
+                <tr>
+                  <td><span class="btn-badge btn-secondary">CANCEL</span></td>
+                  <td>Xám</td>
+                  <td>Hủy bỏ chế độ sửa, phục hồi dữ liệu ban đầu</td>
+                  <td>Xuất hiện khi tick EDIT. Bấm khi nhập nhầm muốn quay lại trạng thái cũ.</td>
+                </tr>
+                <tr>
+                  <td><span class="btn-badge btn-success">+ Add R/M</span></td>
+                  <td>Xanh lá</td>
+                  <td>Mở bảng tìm kiếm và chèn mã nguyên phụ liệu vào bảng</td>
+                  <td>Xuất hiện ở cột R/M Name khi tick EDIT. Bấm để bổ sung vật tư mới vào sản phẩm.</td>
+                </tr>
+                <tr>
+                  <td><b>Checkbox chkAllItem</b></td>
+                  <td>Checkbox tiêu đề DEL</td>
+                  <td>Tự động tick chọn tất cả 100% các dòng vật tư trong bảng</td>
+                  <td>Xuất hiện khi tick EDIT. Dùng để chọn xóa nhanh hàng loạt các dòng.</td>
+                </tr>
+                <tr>
+                  <td><span class="btn-badge btn-danger">DEL</span></td>
+                  <td>Đỏ</td>
+                  <td>Xóa các dòng vật tư đã tick chọn khỏi bảng định mức</td>
+                  <td>Xuất hiện khi tick EDIT. Bấm sau khi đã tick chọn các dòng cần loại bỏ.</td>
+                </tr>
+                <tr>
+                  <td><span class="btn-badge btn-primary">NewBasic info / Basic info</span></td>
+                  <td>Xanh dương</td>
+                  <td>Mở popup thông tin cơ sở sản phẩm (Style, Buyer, Season, Revision)</td>
+                  <td>Khi bắt đầu tạo một BOM mới hoặc sửa thông tin chung (khi chưa tick EDIT).</td>
+                </tr>
+                <tr>
+                  <td><span class="btn-badge btn-warning">D/L BOM</span></td>
+                  <td>Vàng cam</td>
+                  <td>Tải file bảng tính Excel toàn bộ chi tiết định mức của Style</td>
+                  <td>Dùng khi cần kết xuất dữ liệu gửi phòng Merchandiser hoặc khách hàng duyệt.</td>
+                </tr>
+                <tr>
+                  <td><span class="btn-badge btn-info">Color Selector</span></td>
+                  <td>Dropdown</td>
+                  <td>Chuyển đổi qua lại giữa các phiên bản màu sắc (Colorways)</td>
+                  <td>Khi sản phẩm có nhiều phối màu (Đen, Hồng, Xanh...) dùng chung mã BOM.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="submodule-title">📋 Giải mã các trường dữ liệu quan trọng trong bảng BOM</div>
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Cột Dữ Liệu</th>
+                  <th>Ý Nghĩa Nghiệp Vụ</th>
+                  <th>Ví Dụ Thực Tế</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><b>CATEGORY</b></td>
+                  <td>Phân nhóm vật tư chính trong ngành may túi xách</td>
+                  <td>Fabric (Vải), Trim (Phụ liệu), Packing (Đóng gói), Other</td>
+                </tr>
+                <tr>
+                  <td><b>R/M CODE</b></td>
+                  <td>Mã nguyên phụ liệu chuẩn hóa hệ thống (Nền đỏ đậm)</td>
+                  <td><code>RMF00123</code> (Vải), <code>RMT00456</code> (Khóa)</td>
+                </tr>
+                <tr>
+                  <td><b>SPECIFICATION</b></td>
+                  <td>Quy cách kỹ thuật chi tiết của vật tư</td>
+                  <td>Khổ 58" tráng PU1, Độ dày 210D/3P, Bản rộng 25mm</td>
+                </tr>
+                <tr>
+                  <td><b>CONS (Consumption)</b></td>
+                  <td>Định mức tiêu hao chuẩn cho 1 chiếc sản phẩm</td>
+                  <td>0.85 (0.85 Yard vải/túi), 2.0 (2 con khóa/túi)</td>
+                </tr>
+                <tr>
+                  <td><b>UNIT</b></td>
+                  <td>Đơn vị tính mua và sử dụng</td>
+                  <td>YDS (Yard), M (Mét), PCS (Cái), CON (Cuộn), SET</td>
+                </tr>
+                <tr>
+                  <td><b>U/PRICE & CURRENCY</b></td>
+                  <td>Đơn giá kế hoạch dự toán và loại tiền tệ</td>
+                  <td>1.45 USD / Yard, 500 VND / Cái</td>
+                </tr>
+                <tr>
+                  <td><b>SUPPLIER</b></td>
+                  <td>Nhà cung cấp được phê duyệt theo chỉ định của Buyer</td>
+                  <td>Formosa, YKK Vietnam, Paiho, Sanfang...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="lineage-card">
+            <div class="lineage-box">
+              <b>Nguồn dữ liệu vào:</b>
+              Tài liệu kỹ thuật (Tech Pack / Spec Sheet) từ Buyer và mẫu may thử R&D.
+            </div>
+            <div class="lineage-arrow">➔</div>
+            <div class="lineage-box">
+              <b>Xử lý tại màn hình:</b>
+              Khai báo mã R/M, định mức CONS, quy cách, màu và nhà cung cấp.
+            </div>
+            <div class="lineage-arrow">➔</div>
+            <div class="lineage-box">
+              <b>Chuyển tiếp đến:</b>
+              `MATERIAL › Manage PO` làm công thức tính toán khối lượng mua hàng.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. SECTION: MATERIAL MANAGE PO (MRP CORE) -->
+      <section class="module-section" id="sec-manage-po" data-role="purchasing warehouse merchandiser admin">
+        <div class="module-header">
+          <div class="module-title-wrap">
+            <span class="module-tag">PHÂN HỆ MATERIAL</span>
+            <h2 class="module-title">Tính Toán Nhu Cầu & Đặt Mua Vật Tư (Manage PO - Trọng Tâm MRP)</h2>
+          </div>
+          <div class="breadcrumb-trail"><span class="breadcrumb-label">📁 Đường dẫn Menu:</span> MATERIAL ▶ Manage PO</div>
+        </div>
+
+        <div class="submodule-card">
+          <div class="submodule-title">📌 Động cơ tính toán MRP (Material Requirements Planning)</div>
+          <p class="submodule-desc">
+            Đây là <b>trung tâm điều khiển trọng tâm của hệ thống</b>. Tại đây, hệ thống tự động chạy thuật toán MRP đối chiếu giữa: Sản lượng đặt của PO × Định mức tiêu hao BOM + % Hao hụt - Tồn kho sẵn có để ra Số lượng đặt mua thực tế gửi nhà cung cấp.
+          </p>
+
+          <div class="alert-box alert-info">
+            <span>💡</span>
+            <div>
+              <b>CÔNG THỨC TÍNH TOÁN MRP CHUẨN:</b><br>
+              <code>Tổng Nhu Cầu [CONS.(LOSS)] = Định Mức Gốc [CONS.(BOM)] × (1 + Tỷ Lệ Hao Hụt [LOSS %])</code><br>
+              <code>Số Lượng Cần Mua [ORDER QTY] = Tổng Nhu Cầu Toàn Đơn - Số Lượng Gán Tồn Kho [ASSIGN]</code>
+            </div>
+          </div>
+
+          <div class="submodule-title">🎛️ Bảng giải thích chi tiết các nút bấm trên màn hình Manage PO</div>
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Tên Nút Bấm</th>
+                  <th>Màu Sắc Thực Tế</th>
+                  <th>Vị Trí Cột</th>
+                  <th>Chức Năng Nghiệp Vụ & Thời Điểm Sử Dụng</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><span class="btn-badge btn-success">MAKE PO</span></td>
+                  <td>Xanh lá</td>
+                  <td>Cột Supplier</td>
+                  <td><b>Gom các vật tư được tick chọn và tạo Đơn đặt hàng chính thức</b> gửi NCC. Bấm sau khi đã kiểm tra xong số lượng và đơn giá.</td>
+                </tr>
+                <tr>
+                  <td><span class="btn-badge btn-success">SET (Loss %)</span></td>
+                  <td>Xanh lá</td>
+                  <td>Cột LOSS %</td>
+                  <td>Thiết lập tỷ lệ phần trăm hao hụt cho vật tư (ví dụ vải dệt 3%, chỉ may 5%). Bấm để cập nhật lại tổng định mức tiêu hao.</td>
+                </tr>
+                <tr>
+                  <td><span class="btn-badge btn-success">SET (Assign)</span></td>
+                  <td>Xanh lá</td>
+                  <td>Cột ASSIGN</td>
+                  <td><b>Giữ chỗ/Cấp phát lượng vật tư sẵn có trong kho</b> vào đơn hàng này để giảm số lượng cần mua thêm từ NCC.</td>
+                </tr>
+                <tr>
+                  <td><span class="btn-badge btn-success">SET (Order Qty)</span></td>
+                  <td>Xanh lá</td>
+                  <td>Cột ORDER QTY</td>
+                  <td>Điều chỉnh hoặc chốt số lượng đặt mua thực tế (làm tròn cuộn/thùng).</td>
+                </tr>
+                <tr>
+                  <td><span class="btn-badge btn-warning">RESET (Unit Price)</span></td>
+                  <td>Vàng cam</td>
+                  <td>Cột UNIT PRICE</td>
+                  <td>Khôi phục đơn giá mua về mức giá chuẩn quy định trong Master Data.</td>
+                </tr>
+                <tr>
+                  <td><span class="btn-badge btn-primary">SET DECIMAL</span></td>
+                  <td>Xanh dương</td>
+                  <td>Cột AMOUNT</td>
+                  <td>Thiết lập số chữ số thập phân hiển thị cho tổng tiền thanh toán.</td>
+                </tr>
+                <tr>
+                  <td><span class="btn-badge btn-danger">DEL PO</span></td>
+                  <td>Đỏ</td>
+                  <td>Cột Material PO#</td>
+                  <td><b>Hủy bỏ đơn đặt mua vật tư</b> đã tạo. Chỉ bấm khi hủy hợp đồng với NCC.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="submodule-title">📋 Quy trình 4 bước thực hiện nghiệp vụ MRP Mua hàng</div>
+          <ul class="steps-list">
+            <li class="step-item">
+              <span class="step-num">BƯỚC 1:</span>
+              <div class="step-text">Tại thanh lọc trên cùng, chọn mã <b>NEO PO #</b> cần tính toán. Hệ thống tự động nạp toàn bộ danh mục vật tư từ BOM tương ứng.</div>
+            </li>
+            <li class="step-item">
+              <span class="step-num">BƯỚC 2:</span>
+              <div class="step-text">Tại cột <code>LOSS %</code>, bấm nút <span class="btn-badge btn-success">SET</span> để cài đặt tỷ lệ hao hụt kỹ thuật cho từng loại vật tư.</div>
+            </li>
+            <li class="step-item">
+              <span class="step-num">BƯỚC 3:</span>
+              <div class="step-text">Kiểm tra cột <code>INVENTORY</code>. Nếu kho còn tồn khả dụng, bấm <span class="btn-badge btn-success">SET</span> tại <code>ASSIGN</code> để khấu trừ tồn kho. Số lượng cần mua tại cột <code>ORDER QTY</code> sẽ tự động giảm trừ.</div>
+            </li>
+            <li class="step-item">
+              <span class="step-num">BƯỚC 4:</span>
+              <div class="step-text">Tick chọn các dòng vật tư cùng một Nhà cung cấp, bấm nút màu xanh lá <span class="btn-badge btn-success">MAKE PO</span>. Hệ thống sẽ sinh mã <b>MATERIAL PO#</b> và sẵn sàng cho quá trình giao nhận.</div>
+            </li>
+          </ul>
+
+          <div class="lineage-card">
+            <div class="lineage-box">
+              <b>Nguồn dữ liệu vào:</b>
+              Sản lượng từ `Buyer Order` và Định mức tiêu hao từ `BOM-Manage`.
+            </div>
+            <div class="lineage-arrow">➔</div>
+            <div class="lineage-box">
+              <b>Xử lý tại màn hình:</b>
+              Tính tổng tiêu hao + hao hụt, trừ tồn kho Assign, chốt giá và Make PO.
+            </div>
+            <div class="lineage-arrow">➔</div>
+            <div class="lineage-box">
+              <b>Chuyển tiếp đến:</b>
+              `MATERIAL › PO Status` (Theo dõi đơn mua) & `MATERIAL › Inbound` (Kho đón hàng).
+            </div>
+          </div>
+        </div>
+
+        <!-- 4.2 PO STATUS -->
+        <div class="submodule-card" id="sec-po-status">
+          <div class="submodule-title">📑 2. Màn hình Theo Dõi Trạng Thái Đơn Mua Vật Tư (PO Status)</div>
+          <p class="submodule-desc">
+            Màn hình <b>MATERIAL ▶ PO Status</b> (Đường dẫn: <code>/material/po-status</code>) là trung tâm theo dõi vòng đời giao nhận của các đơn mua vật tư dành cho phòng Thu mua (Purchasing) và Ban kiểm soát nội bộ sau khi bấm <code>MAKE PO</code>.
+          </p>
+
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Tên Nút Bấm</th>
+                  <th>Màu Sắc</th>
+                  <th>Chức Năng Nghiệp Vụ</th>
+                  <th>Khi Nào Cần Bấm?</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><span class="btn-badge btn-primary">PRINT PO</span></td>
+                  <td>Xanh dương</td>
+                  <td>Xuất file PDF Đơn đặt hàng mua vật tư chính thức theo mẫu chuẩn công ty</td>
+                  <td>Bấm để ký tên, đóng dấu và gửi email đặt hàng chính thức cho Nhà cung cấp.</td>
+                </tr>
+                <tr>
+                  <td><span class="btn-badge btn-warning">D/L PO</span></td>
+                  <td>Vàng cam</td>
+                  <td>Tải bảng chi tiết đơn mua hàng ra file Excel</td>
+                  <td>Gửi đối soát công nợ hoặc gửi NCC để họ xác nhận tiến độ giao.</td>
+                </tr>
+                <tr>
+                  <td><span class="btn-badge btn-danger">CANCEL PO</span></td>
+                  <td>Đỏ</td>
+                  <td>Hủy đơn đặt mua vật tư đã phát hành</td>
+                  <td>Chỉ hủy được khi NCC <b>chưa giao bất kỳ mét/cái hàng nào qua cổng Inbound</b>.</td>
+                </tr>
+                <tr>
+                  <td><span class="btn-badge btn-dark">Search / Filter</span></td>
+                  <td>Xám đen</td>
+                  <td>Lọc danh sách theo NCC, mã Material PO#, ngày ETA hoặc trạng thái</td>
+                  <td>Tra cứu nhanh xem lô hàng nào sắp về đến nhà máy trong tuần.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="submodule-title">📋 Cấu trúc theo dõi tiến độ đơn mua trên PO Status</div>
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Cột Dữ Liệu</th>
+                  <th>Ý Nghĩa Nghiệp Vụ</th>
+                  <th>Chỉ Số Giám Sát</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><code>MATERIAL PO#</code></td><td>Mã đơn mua vật tư chính thức</td><td>Mã số duy nhất để đối soát hóa đơn và phiếu giao hàng.</td></tr>
+                <tr><td><code>SUPPLIER</code></td><td>Tên Nhà cung cấp được đặt mua</td><td>Đối tác chịu trách nhiệm giao lô vật tư.</td></tr>
+                <tr><td><code>ORDER QTY</code></td><td>Số lượng đặt mua thỏa thuận</td><td>Tổng khối lượng vật tư đã cam kết trên hợp đồng.</td></tr>
+                <tr><td><code>IN QTY</code></td><td>Số lượng thực tế đã nhập kho qua Inbound</td><td>Số lượng đã về đến xưởng và qua kiểm tra chất lượng.</td></tr>
+                <tr><td><code>BALANCE (BAL)</code></td><td>Khối lượng NCC còn nợ chưa giao đủ</td><td><code>BAL = ORDER QTY - IN QTY</code>. Nếu BAL > 0 nghĩa là còn thiếu hàng.</td></tr>
+                <tr><td><code>TARGET DATE / ETA</code></td><td>Ngày hẹn giao hàng / Hàng đến xưởng</td><td>Căn cứ kiểm soát xem NCC có giao hàng trễ hẹn hay không.</td></tr>
+                <tr><td><code>STATUS</code></td><td>Trạng thái tiến độ đơn mua</td><td><b>Pending</b> (Chờ giao) ➔ <b>Partial</b> (Đã giao một phần) ➔ <b>Completed</b> (Đã giao đủ 100%).</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. SECTION: MATERIAL INBOUND, OUTBOUND, INVENTORY -->
+      <section class="module-section" id="sec-inbound" data-role="warehouse purchasing admin">
+        <div class="module-header">
+          <div class="module-title-wrap">
+            <span class="module-tag">PHÂN HỆ MATERIAL</span>
+            <h2 class="module-title">Kho Nguyên Phụ Liệu: Nhập (Inbound) - Tồn (Inventory) - Xuất (Outbound)</h2>
+          </div>
+          <div class="breadcrumb-trail"><span class="breadcrumb-label">📁 Đường dẫn Menu:</span> MATERIAL ▶ Inbound / Inventory / Outbound</div>
+        </div>
+
+        <!-- 5.1 Inbound -->
+        <div class="submodule-card">
+          <div class="submodule-title">📦 1. Màn hình Nhập kho Vật tư (Inbound)</div>
+          <p class="submodule-desc">
+            Tiếp nhận các chuyến hàng giao từ Nhà cung cấp theo mã đơn mua <code>MATERIAL PO#</code>, kiểm đếm số lượng thực nhận, gắn vị trí kệ kho (Location) và chốt tăng tồn kho hệ thống.
+          </p>
+
+          <div class="submodule-title">🎛️ Bảng giải thích chi tiết toàn bộ các nút bấm trên màn hình Inbound</div>
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Tên Nút Bấm</th>
+                  <th>Màu Sắc Thực Tế</th>
+                  <th>Vị Trí Màn Hình</th>
+                  <th>Chức Năng Nghiệp Vụ</th>
+                  <th>Khi Nào Cần Nhấn Nút?</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><span class="btn-badge btn-success">APPLYING INBOUND NOW</span></td>
+                  <td>Xanh lá (`#28a745`)</td>
+                  <td>Thanh công cụ đầu trang</td>
+                  <td><b>Xác nhận chốt ghi sổ nhập kho chính thức</b> để hệ thống cộng dồn số lượng vào tồn kho</td>
+                  <td><b>BẮT BUỘC NHẤN</b> sau khi đã kiểm tra xong số lượng thực nhận và chọn vị trí Location.</td>
+                </tr>
+                <tr>
+                  <td><span class="btn-badge btn-success">+ ADD</span></td>
+                  <td>Xanh lá (`#28a745`)</td>
+                  <td>Cạnh tiêu đề cột MATERIAL PO#</td>
+                  <td>Tạo thêm 1 dòng trống mới để nhập mã đơn mua vật tư thủ công</td>
+                  <td>Nhấn khi muốn nhập thêm từng dòng vật tư lẻ vào bảng nhập kho.</td>
+                </tr>
+                <tr>
+                  <td><span class="btn-badge btn-primary">UPLOAD EXCEL</span></td>
+                  <td>Xanh dương (`#007bff`)</td>
+                  <td>Thanh công cụ đầu trang</td>
+                  <td>Tải file Excel danh sách nhập kho lên hệ thống</td>
+                  <td>Dùng khi tiếp nhận chuyến xe hàng lớn gồm hàng chục hoặc hàng trăm mã vải/phụ liệu.</td>
+                </tr>
+                <tr>
+                  <td><span class="btn-badge btn-warning">DOWNLOAD EXCEL</span></td>
+                  <td>Vàng cam (`#ffc107`)</td>
+                  <td>Thanh công cụ đầu trang</td>
+                  <td>Tải tệp Excel mẫu phiếu nhập kho tiêu chuẩn về máy tính</td>
+                  <td>Nhấn trước khi muốn lập danh sách nhập kho hàng loạt trên máy tính.</td>
+                </tr>
+                <tr>
+                  <td><span class="btn-badge btn-danger">DEL</span></td>
+                  <td>Đỏ (`#dc3545`)</td>
+                  <td>Cột cuối cùng của mỗi dòng</td>
+                  <td>Xóa dòng nhập kho vừa tạo khỏi bảng tạm</td>
+                  <td>Nhấn khi gõ nhầm mã PO hoặc nhà cung cấp chưa giao mặt hàng này.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="submodule-title">📋 HƯỚNG DẪN THAO TÁC TỪNG BƯỚC CHI TIẾT (STEP-BY-STEP)</div>
+          
+          <div class="scenario-box">
+            <span class="scenario-title">👉 KỊCH BẢN A: NHẬP TRỰC TIẾP TRÊN GIAO DIỆN WEB (Áp dụng cho đơn hàng lẻ, vài dòng vật tư)</span>
+            <ul class="steps-list">
+              <li class="step-item">
+                <span class="step-num">BƯỚC 1:</span>
+                <div class="step-text">
+                  <b>Mở màn hình Inbound:</b> Truy cập vào menu <code>MATERIAL ▶ Inbound</code> (Đường dẫn: <code>/material/inbound</code>).
+                </div>
+              </li>
+              <li class="step-item">
+                <span class="step-num">BƯỚC 2:</span>
+                <div class="step-text">
+                  <b>Tạo dòng nhập kho & Nạp dữ liệu:</b> Nhấn nút màu xanh lá <span class="btn-badge btn-success">+ ADD</span> nằm cạnh tiêu đề cột <code>MATERIAL PO#</code>.<br>
+                  Tại ô <b>MATERIAL PO #</b>, gõ hoặc chọn mã đơn mua vật tư cần nhập (Ví dụ: <code>MPO-2601...</code>).<br>
+                  <i>Phản hồi của hệ thống:</i> Hệ thống sẽ <b>tự động điền 100%</b> các thông tin: Mã đơn hàng nội bộ <code>NEO PO#</code>, Tên nhà cung cấp <code>SUPPLIER NAME</code>, Thông tin vật tư (Mã, Tên, Quy cách, Màu, Đơn vị tính), Số lượng đã đặt mua <code>ORDER QTY</code>, Số lượng đã giao ở các đợt trước <code>DELIVERED (IN) QTY</code>, và Số lượng còn thiếu cần giao <code>BALANCE QTY</code>.
+                </div>
+              </li>
+              <li class="step-item">
+                <span class="step-num">BƯỚC 3:</span>
+                <div class="step-text">
+                  <b>Kiểm đếm thực tế & Nhập số lượng nhận:</b> Đối chiếu thực tế với Phiếu giao hàng (Delivery Note/Packing List) của Nhà cung cấp. Nhập số lượng thực tế nhận được vào ô <b>DELIVERY QTY</b>.<br>
+                  • <i>Nếu NCC giao đủ toàn bộ:</i> Điền đúng bằng số hiển thị tại cột <code>BALANCE QTY</code>.<br>
+                  • <i>Nếu NCC giao thiếu (Giao từng phần - Partial delivery):</i> Điền đúng số lượng thực tế kiểm đếm được. Số lượng còn thiếu sẽ được hệ thống lưu lại trong <code>BALANCE QTY</code> để nhập tiếp ở các chuyến xe sau.
+                </div>
+              </li>
+              <li class="step-item">
+                <span class="step-num">BƯỚC 4:</span>
+                <div class="step-text">
+                  <b>Chỉ định vị trí giá kệ kho (Bắt buộc):</b> Tại cột <b>LOCATION</b>, nhấp vào danh sách chọn (dropdown) và chọn vị trí kệ thực tế mà bạn sẽ xếp hàng vào (Ví dụ: <code>KỆ-A1-02</code>, <code>KHO-VẢI-01</code>...).<br>
+                  <span style="color: #f87171;">⚠️ Tuyệt đối không được bỏ trống LOCATION, vì nếu bỏ trống hệ thống sẽ không thể ghi nhận vị trí vật tư trên báo cáo tồn kho.</span>
+                </div>
+              </li>
+              <li class="step-item">
+                <span class="step-num">BƯỚC 5:</span>
+                <div class="step-text">
+                  <b>Ghi chú tình trạng hàng (Nếu có):</b> Tại cột <b>REMARK</b>, nhập ghi chú kiểm phẩm (Ví dụ: <i>"Bao bì nguyên vẹn đã kiểm kim"</i>, <i>"Cuộn số 3 có vết trầy nhẹ đã báo NCC"</i>).
+                </div>
+              </li>
+              <li class="step-item">
+                <span class="step-num">BƯỚC 6:</span>
+                <div class="step-text">
+                  <b>Nhấn nút chốt ghi sổ:</b> Rà soát lại toàn bộ dòng dữ liệu, sau đó <b>nhấn nút màu xanh lá <span class="btn-badge btn-success">APPLYING INBOUND NOW</span></b> trên thanh công cụ đầu trang.
+                </div>
+              </li>
+            </ul>
+
+            <!-- NEXT STEPS AFTER BUTTON PRESS -->
+            <div class="post-action-box">
+              <span class="action-title-green">🔔 SAU KHI NHẤN NÚT "APPLYING INBOUND NOW", BẠN CẦN LÀM GÌ TIẾP THEO?</span>
+              <ol style="margin-left: 1.3rem; font-size: 0.88rem; line-height: 1.6;">
+                <li><b>Xác nhận trạng thái hệ thống:</b> Màn hình sẽ hiện thông báo xác nhận thành công <i>"Inbound Applied Successfully!"</i>. Các dòng bạn vừa nhập sẽ được hệ thống khóa lại (đóng sổ) để tránh nhập trùng lặp.</li>
+                <li><b>Đối soát tại màn hình Tồn kho (`MATERIAL ▶ Inventory`):</b>
+                  <ul>
+                    <li>Mở menu <code>MATERIAL ▶ Inventory</code>.</li>
+                    <li>Tìm mã nguyên phụ liệu vừa nhập.</li>
+                    <li>Kiểm tra cột <code>IN</code> (Nhập lũy kế) và cột <code>INVENTORY</code> (Tồn khả dụng): Số lượng phải tăng lên đúng bằng số bạn vừa nhập tại <code>DELIVERY QTY</code>.</li>
+                    <li>Kiểm tra cột <code>LOCATION</code>: Đảm bảo số lượng tồn nằm đúng ở vị trí kệ bạn đã chọn.</li>
+                  </ul>
+                </li>
+                <li><b>Đối soát tại màn hình Đơn mua (`MATERIAL ▶ Manage PO`):</b>
+                  <ul>
+                    <li>Vào <code>MATERIAL ▶ Manage PO</code>, chọn mã <code>NEO PO#</code> tương ứng.</li>
+                    <li>Tại khối <code>Ⓔ DELIVERY</code>: Cột <code>① IN</code> đã tăng lên, và cột <code>BAL</code> (nợ chưa giao) đã giảm xuống tương ứng. Nếu NCC đã giao đủ 100%, trạng thái đơn mua sẽ chuyển sang hoàn tất.</li>
+                  </ul>
+                </li>
+                <li><b>Hành động tiếp theo:</b> Thông báo cho Quản đốc xưởng may hoặc bộ phận Kế hoạch (PMC) biết vật tư đã sẵn sàng trong kho để chuẩn bị xuất cấp cho chuyền may tại màn hình <code>MATERIAL ▶ Outbound</code>.</li>
+              </ol>
+            </div>
+          </div>
+
+          <div class="scenario-box">
+            <span class="scenario-title">👉 KỊCH BẢN B: NHẬP HÀNG LOẠT BẰNG FILE EXCEL (Áp dụng cho xe hàng lớn / container nhiều mã)</span>
+            <ul class="steps-list">
+              <li class="step-item">
+                <span class="step-num">BƯỚC 1:</span>
+                <div class="step-text">Nhấn nút màu vàng cam <span class="btn-badge btn-warning">DOWNLOAD EXCEL</span> trên thanh công cụ để tải file mẫu chuẩn về máy tính.</div>
+              </li>
+              <li class="step-item">
+                <span class="step-num">BƯỚC 2:</span>
+                <div class="step-text">Mở file Excel vừa tải, điền các cột: <code>MATERIAL PO#</code>, <code>DELIVERY QTY</code> (Số lượng thực nhận), <code>LOCATION</code> (Mã kệ kho), và <code>REMARK</code>. Lưu lại file.</div>
+              </li>
+              <li class="step-item">
+                <span class="step-num">BƯỚC 3:</span>
+                <div class="step-text">Quay lại màn hình Inbound, nhấn nút màu xanh dương <span class="btn-badge btn-primary">UPLOAD EXCEL</span> và chọn file Excel bạn vừa điền.</div>
+              </li>
+              <li class="step-item">
+                <span class="step-num">BƯỚC 4:</span>
+                <div class="step-text">Toàn bộ danh sách vật tư từ file Excel sẽ được nạp hiển thị lên bảng. Thủ kho kiểm tra đối chiếu lại một lượt.</div>
+              </li>
+              <li class="step-item">
+                <span class="step-num">BƯỚC 5:</span>
+                <div class="step-text"><b>Nhấn nút màu xanh lá <span class="btn-badge btn-success">APPLYING INBOUND NOW</span></b>. Sau khi nhấn, thực hiện các bước đối soát kiểm tra tại <code>Inventory</code> và <code>Manage PO</code> như mô tả ở Kịch bản A.</div>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 5.2 Inventory -->
+        <div class="submodule-card" id="sec-inventory">
+          <div class="submodule-title">📊 2. Màn hình Tồn kho & Định giá Tài sản (Inventory)</div>
+          <p class="submodule-desc">
+            Theo dõi tổng quan tồn kho toàn bộ vật tư, phân chia theo từng vị trí kệ, đối soát tồn sổ sách và tồn thực tế đếm được, quy đổi tổng tài sản kho ra tiền USD.
+          </p>
+
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Cột Dữ Liệu</th>
+                  <th>Ý Nghĩa Nghiệp Vụ</th>
+                  <th>Ứng Dụng Trong Quản Trị</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><b>IN / OUT</b></td>
+                  <td>Số lượng đã nhập và đã xuất kho lũy kế</td>
+                  <td>Kiểm tra tổng lưu chuyển vật tư theo từng đơn hàng hoặc dùng chung.</td>
+                </tr>
+                <tr>
+                  <td><b>PHYSICAL INVENTORY</b></td>
+                  <td>Số lượng tồn thực tế đếm được tại kho</td>
+                  <td>Dữ liệu kiểm kê vật lý định kỳ của bộ phận quản lý kho.</td>
+                </tr>
+                <tr>
+                  <td><b>INVENTORY</b></td>
+                  <td>Số lượng tồn kho sổ sách khả dụng</td>
+                  <td>Số lượng sẵn sàng để cấp phát hoặc gán (Assign) cho các đơn hàng mới.</td>
+                </tr>
+                <tr>
+                  <td><b>① * STD PRICE AMOUNT (USD)</b></td>
+                  <td>Tổng giá trị tài sản tồn kho quy đổi ra USD</td>
+                  <td>Báo cáo tài chính kho hàng tháng gửi Ban Giám đốc.</td>
+                </tr>
+                <tr>
+                  <td><span class="btn-badge btn-info">HISTORY</span></td>
+                  <td>Lịch sử biến động vật tư</td>
+                  <td>Xem chi tiết từng lần Nhập - Xuất - Chuyển kho của mã vật tư tương ứng.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 5.3 Outbound -->
+        <div class="submodule-card" id="sec-outbound">
+          <div class="submodule-title">🚚 3. Màn hình Xuất kho Cấp phát Sản xuất (Outbound)</div>
+          <p class="submodule-desc">
+            Xuất cấp nguyên phụ liệu từ kho cho các Chuyền may (Line) hoặc Xưởng cắt theo Lệnh sản xuất và Kế hoạch đơn hàng.
+          </p>
+
+          <div class="submodule-title">🎛️ Bảng giải thích chi tiết toàn bộ các nút bấm trên màn hình Outbound</div>
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Tên Nút Bấm</th>
+                  <th>Màu Sắc Thực Tế</th>
+                  <th>Vị Trí Màn Hình</th>
+                  <th>Chức Năng Nghiệp Vụ</th>
+                  <th>Khi Nào Cần Nhấn Nút?</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><span class="btn-badge btn-success">+ ADD/EDIT STYLE</span></td>
+                  <td>Xanh lá (`#28a745`)</td>
+                  <td>Thanh công cụ đầu trang</td>
+                  <td>Mở popup chọn mã đơn hàng NEO PO# và mã Style cần xuất vật tư</td>
+                  <td><b>Nhấn đầu tiên</b> khi bắt đầu tạo phiếu xuất kho cấp cho chuyền.</td>
+                </tr>
+                <tr>
+                  <td><span class="btn-badge btn-success">APPLYING OUTBOUND NOW</span></td>
+                  <td>Xanh lá (`#28a745`)</td>
+                  <td>Thanh công cụ đầu trang</td>
+                  <td><b>Chốt trừ tồn kho chính thức</b> và ghi nhận chi phí xuất kho cho đơn hàng</td>
+                  <td><b>BẮT BUỘC NHẤN</b> sau khi đã nhập xong số lượng thực xuất tại cột `TO BE OUT QTY`.</td>
+                </tr>
+                <tr>
+                  <td><span class="btn-badge btn-primary">UPLOAD EXCEL</span></td>
+                  <td>Xanh dương (`#007bff`)</td>
+                  <td>Thanh công cụ đầu trang</td>
+                  <td>Nhập danh sách xuất kho từ file Excel</td>
+                  <td>Dùng khi xuất kho số lượng lớn cho nhiều chuyền may cùng lúc.</td>
+                </tr>
+                <tr>
+                  <td><span class="btn-badge btn-warning">DOWNLOAD EXCEL</span></td>
+                  <td>Vàng cam (`#ffc107`)</td>
+                  <td>Thanh công cụ đầu trang</td>
+                  <td>Tải mẫu phiếu xuất kho Excel</td>
+                  <td>Dùng khi cần làm phiếu xuất trước trên bảng tính.</td>
+                </tr>
+                <tr>
+                  <td><span class="btn-badge btn-danger">DEL</span></td>
+                  <td>Đỏ (`#dc3545`)</td>
+                  <td>Cột cuối mỗi dòng</td>
+                  <td>Xóa dòng vật tư khỏi phiếu xuất</td>
+                  <td>Nhấn khi chuyền chưa cần dùng đến loại vật tư này ở đợt may hiện tại.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="submodule-title">📋 HƯỚNG DẪN THAO TÁC XUẤT KHO TỪNG BƯỚC CHI TIẾT (STEP-BY-STEP)</div>
+          <ul class="steps-list">
+            <li class="step-item">
+              <span class="step-num">BƯỚC 1:</span>
+              <div class="step-text">
+                <b>Truy cập màn hình:</b> Vào menu <code>MATERIAL ▶ Outbound</code> (Đường dẫn: <code>/material/Outbound</code>).
+              </div>
+            </li>
+            <li class="step-item">
+              <span class="step-num">BƯỚC 2:</span>
+              <div class="step-text">
+                <b>Chọn Đơn hàng & Mã Style cần xuất:</b> Nhấn nút màu xanh lá <span class="btn-badge btn-success">+ ADD/EDIT STYLE</span> trên thanh công cụ.<br>
+                Trong hộp thoại hiện ra, chọn mã đơn hàng <b>NEO PO#</b> và mã <b>Style</b> đang chuẩn bị đưa lên chuyền may.<br>
+                <i>Phản hồi của hệ thống:</i> Hệ thống sẽ tự động nạp toàn bộ danh mục nguyên phụ liệu cần thiết theo định mức BOM, hiển thị định mức tính toán <code>CALC. QTY</code>, vị trí kệ <code>LOCATION</code>, và số lượng tồn hiện có sẵn trong kho <code>STOCK</code>.
+              </div>
+            </li>
+            <li class="step-item">
+              <span class="step-num">BƯỚC 3:</span>
+              <div class="step-text">
+                <b>Nhập số lượng thực xuất:</b> Tại cột <b>TO BE OUT QTY</b>, nhập số lượng vải/phụ liệu thực tế bàn giao cho tổ trưởng chuyền may.<br>
+                <span style="color: #ffb74d;">⚠️ Lưu ý: Số lượng nhập tại <code>TO BE OUT QTY</code> không được vượt quá số lượng tồn sẵn có tại cột <code>STOCK</code>. Nếu kho không đủ, hệ thống sẽ cảnh báo không cho xuất.</span>
+              </div>
+            </li>
+            <li class="step-item">
+              <span class="step-num">BƯỚC 4:</span>
+              <div class="step-text">
+                <b>Ghi chú người nhận & Chuyền:</b> Nhập tên Chuyền may hoặc Tổ nhận hàng tại cột <b>REMARK</b> (Ví dụ: <i>"Xuất cho Chuyền May 2 ca ngày"</i>, <i>"Xuất đợt 1 phân bổ xưởng Cắt"</i>).
+              </div>
+            </li>
+            <li class="step-item">
+              <span class="step-num">BƯỚC 5:</span>
+              <div class="step-text">
+                <b>Nhấn nút chốt xuất kho:</b> Kiểm tra tổng thể các dòng xuất, sau đó <b>nhấn nút màu xanh lá <span class="btn-badge btn-success">APPLYING OUTBOUND NOW</span></b> ở đầu trang.
+              </div>
+            </li>
+          </ul>
+
+          <!-- NEXT STEPS AFTER OUTBOUND BUTTON PRESS -->
+          <div class="post-action-box">
+            <span class="action-title-green">🔔 SAU KHI NHẤN NÚT "APPLYING OUTBOUND NOW", BẠN CẦN LÀM GÌ TIẾP THEO?</span>
+            <ol style="margin-left: 1.3rem; font-size: 0.88rem; line-height: 1.6;">
+              <li><b>Xác nhận trạng thái hoàn tất:</b> Hệ thống hiển thị thông báo xuất kho thành công <i>"Outbound Applied Successfully!"</i>. Số lượng tồn kho tương ứng sẽ bị trừ ngay lập tức.</li>
+              <li><b>Đối soát tại màn hình Tồn kho (`MATERIAL ▶ Inventory`):</b>
+                <ul>
+                  <li>Vào <code>MATERIAL ▶ Inventory</code>.</li>
+                  <li>Kiểm tra cột <code>OUT</code> (Xuất lũy kế): Đã được cộng thêm số lượng vừa xuất.</li>
+                  <li>Kiểm tra cột <code>INVENTORY</code> (Tồn khả dụng): Đã bị giảm trừ chính xác số lượng bạn vừa giao cho xưởng.</li>
+                </ul>
+              </li>
+              <li><b>Bàn giao thực tế & Ký nhận:</b> In hoặc ký biên bản xuất kho bàn giao vật tư cho Tổ trưởng chuyền may / Thủ kho phụ xưởng.</li>
+              <li><b>Hành động tiếp theo:</b> Chuyển sang phân hệ <code>PRODUCTION ▶ Schedule-Manage</code> để kiểm tra lịch vào hàng của chuyền may và theo dõi tiến độ sản xuất từng giờ trên <code>PRODUCTION ▶ Dashboard-Table</code>.</li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. SECTION: PRODUCTION SCHEDULE & DASHBOARD -->
+      <section class="module-section" id="sec-schedule" data-role="production warehouse merchandiser admin">
+        <div class="module-header">
+          <div class="module-title-wrap">
+            <span class="module-tag">PHÂN HỆ PRODUCTION</span>
+            <h2 class="module-title">Kế Hoạch Xếp Chuyền & Giám Sát Năng Suất Từng Giờ</h2>
+          </div>
+          <div class="breadcrumb-trail"><span class="breadcrumb-label">📁 Đường dẫn Menu:</span> PRODUCTION ▶ Schedule-Manage / Dashboard-Table</div>
+        </div>
+
+        <div class="submodule-card">
+          <div class="submodule-title">🏭 1. Lập Lịch Sản Xuất & In Mã QR Công Đoạn (Schedule-Manage)</div>
+          <p class="submodule-desc">
+            Phân bổ các đơn hàng vào từng Chuyền may (Line 1, Line 2...), cài đặt ngày Bắt đầu (Start) - ngày Kết thúc (End), giao chỉ tiêu sản lượng và in tem mã QR công đoạn (Bundle Tag / Travel Ticket).
+          </p>
+
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Nút Bấm</th>
+                  <th>Màu Sắc</th>
+                  <th>Chức Năng Nghiệp Vụ</th>
+                  <th>Thời Điểm Sử Dụng</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><span class="btn-badge btn-primary">QR</span></td>
+                  <td>Xanh dương</td>
+                  <td><b>In hàng loạt tem mã QR công đoạn sản xuất</b></td>
+                  <td>Bấm sau khi tick chọn các đơn hàng chuẩn bị đưa lên chuyền may.</td>
+                </tr>
+                <tr>
+                  <td><span class="btn-badge btn-success">Schedule</span></td>
+                  <td>Xanh lá</td>
+                  <td>Mở cửa sổ xếp lịch phân bổ chuyền chi tiết</td>
+                  <td>Bấm tại từng dòng PO để chọn Chuyền, ngày vào hàng và chỉ tiêu Qty.</td>
+                </tr>
+                <tr>
+                  <td><span class="btn-badge btn-dark">Update Filter</span></td>
+                  <td>Xám đen</td>
+                  <td>Làm mới danh sách kế hoạch sản xuất</td>
+                  <td>Bấm để cập nhật lại tiến độ các chuyền sau khi có lượt quét QR mới.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="submodule-title">📋 HƯỚNG DẪN XẾP CHUYỀN & IN MÃ QR TỪNG BƯỚC (STEP-BY-STEP)</div>
+          <ul class="steps-list">
+            <li class="step-item">
+              <span class="step-num">BƯỚC 1:</span>
+              <div class="step-text">
+                <b>Truy cập màn hình:</b> Mở menu <code>PRODUCTION ▶ Schedule-Manage</code> (Đường dẫn: <code>/Production/ScheduleManage</code>).
+              </div>
+            </li>
+            <li class="step-item">
+              <span class="step-num">BƯỚC 2:</span>
+              <div class="step-text">
+                <b>Phân bổ đơn hàng vào chuyền:</b> Tại dòng đơn hàng <code>NEO PO#</code> cần may, <b>nhấn nút màu xanh lá <span class="btn-badge btn-success">Schedule</span></b>.<br>
+                Trong hộp thoại popup hiện ra:
+                <ul style="margin: 0.35rem 0 0 1.2rem; font-size: 0.88rem;">
+                  <li>Chọn <b>LINE</b> (Chuyền may phụ trách: Line 1, Line 2...).</li>
+                  <li>Chọn <b>PROCESS</b> (Công đoạn: Cutting: Cắt, Sewing: May, Assembly: Hoàn thiện).</li>
+                  <li>Chọn <b>START & END DATE</b> (Ngày bắt đầu vào chuyền và Ngày kết thúc dự kiến).</li>
+                  <li>Nhập <b>QTY</b> (Chỉ tiêu sản lượng giao cho chuyền đợt này).</li>
+                  <li>Nhấn nút <b>SAVE</b> trong popup để lưu lịch.</li>
+                </ul>
+              </div>
+            </li>
+            <li class="step-item">
+              <span class="step-num">BƯỚC 3:</span>
+              <div class="step-text">
+                <b>Đánh dấu chọn đơn hàng:</b> Tick vào ô <b>checkbox vuông</b> ở cột QR tại dòng đơn hàng vừa xếp lịch (có thể tick chọn nhiều PO cùng lúc).
+              </div>
+            </li>
+            <li class="step-item">
+              <span class="step-num">BƯỚC 4:</span>
+              <div class="step-text">
+                <b>Nhấn nút in mã QR:</b> <b>Nhấn nút màu xanh dương <span class="btn-badge btn-primary">QR</span></b> nằm ngay trên tiêu đề cột QR.
+              </div>
+            </li>
+          </ul>
+
+          <!-- NEXT STEPS AFTER QR BUTTON PRESS -->
+          <div class="post-action-box blue">
+            <span class="action-title-blue">🔔 SAU KHI NHẤN NÚT "QR", BẠN CẦN LÀM GÌ TIẾP THEO?</span>
+            <ol style="margin-left: 1.3rem; font-size: 0.88rem; line-height: 1.6;">
+              <li><b>In tem mã QR:</b> Trình duyệt sẽ mở một tab mới hiển thị toàn bộ trang tem mã QR công đoạn (Bundle Tag / Travel Ticket). Nhấn <code>Ctrl + P</code> để in ra máy in tem nhiệt hoặc máy in laser.</li>
+              <li><b>Bàn giao tem xuống xưởng:</b> Giao tệp tem mã QR cho Tổ trưởng chuyền may / Quản đốc xưởng để dán lên từng bó bán thành phẩm hoặc thẻ bài theo dõi công đoạn.</li>
+              <li><b>Quét mã tại các trạm kiểm đếm:</b> Công nhân tại các trạm đầu chuyền, kiểm tra chất lượng (QC), máy rà kim (X-RAY), và đóng gói (PACKING) sử dụng máy quét mã vạch/QR để quét tem mỗi khi hoàn thành một bó hàng.</li>
+              <li><b>Theo dõi năng suất từng giờ:</b> Quản đốc mở màn hình <code>PRODUCTION ▶ Dashboard-Table</code>, chọn ngày hiện tại và theo dõi sản lượng nhảy thời gian thực qua từng khung giờ <b>DT1 đến DT8</b>.</li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="submodule-card" id="sec-dashboard">
+          <div class="submodule-title">⏱️ 2. Giám Sát Năng Suất Từng Giờ (Dashboard-Table DT1 - DT8)</div>
+          <p class="submodule-desc">
+            Bảng điều hành tác nghiệp thời gian thực của Quản đốc xưởng và Tổ trưởng chuyền. Giám sát chi tiết sản lượng hoàn thành của từng chuyền may qua <b>8 khung giờ chuẩn + Tăng ca</b>:
+          </p>
+
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Khung Giờ</th>
+                  <th>Khoảng Thời Gian Chuẩn</th>
+                  <th>Chỉ Tiêu Cần Kiểm Soát</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><b>DT1</b></td><td>07:30 – 08:30 (Đầu ca sáng)</td><td>Khởi động chuyền, kiểm tra đủ nguyên phụ liệu và máy móc.</td></tr>
+                <tr><td><b>DT2</b></td><td>08:30 – 09:30</td><td>Ổn định nhịp độ chuyền may, kiểm tra sản phẩm đầu chuyền.</td></tr>
+                <tr><td><b>DT3</b></td><td>09:30 – 10:30</td><td>Giai đoạn đạt tốc độ may chuẩn.</td></tr>
+                <tr><td><b>DT4</b></td><td>10:30 – 11:30 (Cuối ca sáng)</td><td>Chốt sản lượng nửa ca trước khi nghỉ ăn trưa.</td></tr>
+                <tr><td><b>DT5</b></td><td>12:30 – 13:30 (Đầu ca chiều)</td><td>Kiểm tra tỷ lệ công nhân vào ca đúng giờ.</td></tr>
+                <tr><td><b>DT6</b></td><td>13:30 – 14:30</td><td>Kiểm tra chất lượng QC giữa ca chiều.</td></tr>
+                <tr><td><b>DT7</b></td><td>14:30 – 15:30</td><td>Tăng tốc hoàn thành chỉ tiêu ngày.</td></tr>
+                <tr><td><b>DT8</b></td><td>15:30 – 16:30 (Chốt ca chính thức)</td><td>Đối soát sản lượng thực tế (Actual) vs Kế hoạch (Target).</td></tr>
+                <tr><td><b>EXTRA</b></td><td>Sau 16:30 (Giờ làm thêm Overtime)</td><td>Ghi nhận sản lượng tăng ca nếu có đăng ký trước.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 6.3 SHIPMENT & FINISHED GOODS STOCK -->
+        <div class="submodule-card" id="sec-shipment">
+          <div class="submodule-title">🚢 3. Màn hình Xuất Hàng & Tồn Kho Thành Phẩm (F/G Shipment & Stock)</div>
+          <p class="submodule-desc">
+            Sau khi chuyền may hoàn thành đơn hàng và qua khâu đóng gói, sản phẩm chuyển sang <b>F/G ▶ Shipment</b> (Đường dẫn: <code>/FG/Shipment</code>) và <b>F/G ▶ Stock</b> (Đường dẫn: <code>/FG/Stock</code>) để quản lý xuất hàng và tồn kho thành phẩm:
+          </p>
+
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Màn Hình Nghiệp Vụ</th>
+                  <th>Chức Năng Chính</th>
+                  <th>Nút Bấm & Thao Tác Trọng Tâm</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><b>F/G ▶ Shipment</b><br><code>/FG/Shipment</code></td>
+                  <td>Lập kế hoạch xuất hàng đóng container, in Packing List và chốt số lượng thực xuất (Shipped)</td>
+                  <td>• <b>+ Add Invoice:</b> Tạo hóa đơn xuất khẩu.<br>• <b>Packing List:</b> Tải file chi tiết số thùng, kích thước, khối lượng CBM.<br>• <b>APPLY SHIPPED:</b> Chốt trừ tồn kho thành phẩm khi xe container rời xưởng.</td>
+                </tr>
+                <tr>
+                  <td><b>F/G ▶ Stock</b><br><code>/FG/Stock</code></td>
+                  <td>Theo dõi tồn kho thành phẩm đã may xong chờ đến ngày ETD xuất xưởng</td>
+                  <td>• <b>IN (Nhập kho F/G):</b> Ghi nhận số lượng chuyền may bàn giao sang kho thành phẩm.<br>• <b>OUT (Xuất kho F/G):</b> Số lượng đã bốc xếp lên cont.<br>• <b>STOCK QTY:</b> Số lượng thành phẩm hiện còn nằm trong kho.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. SECTION: BUTTONS COLOR CODE REFERENCE -->
+      <section class="module-section" id="sec-buttons" data-role="common">
+        <div class="module-header">
+          <div class="module-title-wrap">
+            <span class="module-tag">QUY CHUẨN</span>
+            <h2 class="module-title">Bảng Quy Chuẩn Màu Sắc & Hành Vi Nút Bấm Thực Tế</h2>
+          </div>
+        </div>
+
+        <div class="table-responsive">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Màu Sắc Nút Bấm</th>
+                <th>Các Nút Thực Tế Điển Hình</th>
+                <th>Bản Chất Thao Tác & Lưu Ý An Toàn</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="btn-badge btn-success">XANH LÁ</span></td>
+                <td><code>+ Add PO</code>, <code>Upload BOM</code>, <code>SAVE</code>, <code>MAKE PO</code>, <code>APPLYING INBOUND NOW</code>, <code>APPLYING OUTBOUND NOW</code>, <code>Schedule</code></td>
+                <td><b>Tạo mới / Lưu dữ liệu / Xác nhận chốt sổ:</b> Làm phát sinh hoặc thay đổi chính thức dữ liệu trên hệ thống.</td>
+              </tr>
+              <tr>
+                <td><span class="btn-badge btn-primary">XANH DƯƠNG</span></td>
+                <td><code>NewBasic info</code>, <code>UPLOAD EXCEL</code>, <code>QR</code>, <code>COPY</code>, <code>PRINT PO</code></td>
+                <td><b>Mở biểu mẫu / Đọc file Excel / In ấn:</b> Mở cửa sổ khai báo hoặc kích hoạt chức năng in ấn / tem mã QR.</td>
+              </tr>
+              <tr>
+                <td><span class="btn-badge btn-info">XANH NGỌC</span></td>
+                <td><code>btnDisplayUI</code>, <code>Settings</code>, <code>MANAGE</code>, <code>EDIT</code></td>
+                <td><b>Quản trị chi tiết / Tùy biến hiển thị:</b> Mở trang quản trị chuyên sâu hoặc cấu hình ẩn/hiển thị cột.</td>
+              </tr>
+              <tr>
+                <td><span class="btn-badge btn-warning">VÀNG CAM</span></td>
+                <td><code>Template</code>, <code>Template BOM</code>, <code>DOWNLOAD EXCEL</code>, <code>D/L AR</code>, <code>D/L PO</code></td>
+                <td><b>Tải mẫu tệp / Xuất báo cáo Excel:</b> Hoàn toàn an toàn, chỉ trích xuất dữ liệu về máy tính người dùng.</td>
+              </tr>
+              <tr>
+                <td><span class="btn-badge btn-danger">ĐỎ NGUY HIỂM</span></td>
+                <td><code>DEL</code>, <code>DEL PO</code>, <code>RESET</code>, <code>CANCEL PO</code></td>
+                <td><b>Xóa bản ghi / Hủy đơn mua:</b> <span style="color:#ef5350; font-weight:bold;">CỰC KỲ CẨN TRỌNG!</span> Dữ liệu xóa không thể khôi phục.</td>
+              </tr>
+              <tr>
+                <td><span class="btn-badge btn-dark">XÁM ĐEN</span></td>
+                <td><code>Search</code>, <code>Update Filter</code>, <code>Refresh</code></td>
+                <td><b>Tìm kiếm / Làm mới số liệu:</b> Tải lại trạng thái dữ liệu mới nhất từ máy chủ.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 8. SECTION: GLOSSARY -->
+      <section class="module-section" id="sec-glossary" data-role="common">
+        <div class="module-header">
+          <div class="module-title-wrap">
+            <span class="module-tag">TỪ ĐIỂN</span>
+            <h2 class="module-title">Bảng Từ Điển Thuật Ngữ ERP / MRP May Mặc</h2>
+          </div>
+        </div>
+
+        <div class="table-responsive">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Thuật Ngữ Tiếng Anh</th>
+                <th>Dịch Nghĩa Nghiệp Vụ</th>
+                <th>Ứng Dụng Trong Hệ Thống NEOBAGS</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><b>F/G (Finished Goods)</b></td><td>Thành phẩm hoàn chỉnh</td><td>Nhóm phân hệ quản lý sản phẩm hoàn thiện và đơn hàng xuất khẩu.</td></tr>
+              <tr><td><b>R/M (Raw Materials)</b></td><td>Nguyên phụ liệu thô</td><td>Vải chính, vải lót, chỉ may, khóa kéo, đầu kéo, nhãn mác, thùng carton.</td></tr>
+              <tr><td><b>NEO PO#</b></td><td>Mã đơn hàng nội bộ</td><td>Mã định danh xuyên suốt liên kết giữa Đơn hàng, Định mức, Mua hàng và Chuyền may.</td></tr>
+              <tr><td><b>BUYER PO#</b></td><td>Mã PO của khách hàng</td><td>Mã số hợp đồng do nhãn hàng quốc tế phát hành cho nhà máy.</td></tr>
+              <tr><td><b>BOM (Bill of Materials)</b></td><td>Định mức kỹ thuật vật tư</td><td>Bảng liệt kê 100% nguyên phụ liệu cấu thành nên 1 chiếc balo/túi xách.</td></tr>
+              <tr><td><b>CONS (Consumption)</b></td><td>Định mức tiêu hao</td><td>Số lượng vật tư tiêu hao để may 1 sản phẩm (ví dụ 0.85 YDS vải/túi).</td></tr>
+              <tr><td><b>LOSS %</b></td><td>Tỷ lệ hao hụt</td><td>Tỷ lệ phần trăm dự phòng hao phí do cắt lỗi hoặc lỗi dệt sợi.</td></tr>
+              <tr><td><b>ASSIGN</b></td><td>Gán tồn kho giữ chỗ</td><td>Bù trừ vật tư sẵn có trong kho vào đơn hàng mới để không phải mua thêm.</td></tr>
+              <tr><td><b>INBOUND</b></td><td>Nhập kho</td><td>Quá trình nhận hàng từ NCC về kho và ghi tăng tồn kho hệ thống.</td></tr>
+              <tr><td><b>OUTBOUND</b></td><td>Xuất kho</td><td>Quá trình xuất cấp vật tư từ kho giao cho xưởng may sản xuất.</td></tr>
+              <tr><td><b>BAL (Balance)</b></td><td>Số lượng còn nợ / Còn thiếu</td><td>Chênh lệch giữa số lượng hợp đồng và số lượng đã giao thực tế.</td></tr>
+              <tr><td><b>PHYSICAL INVENTORY</b></td><td>Tồn kho thực tế</td><td>Số lượng đếm được khi thủ kho đi kiểm kê thực tế tại giá kệ.</td></tr>
+              <tr><td><b>STD PRICE</b></td><td>Đơn giá tiêu chuẩn</td><td>Đơn giá danh nghĩa dùng để quy đổi tổng giá trị tồn kho ra USD.</td></tr>
+              <tr><td><b>LINE</b></td><td>Chuyền sản xuất</td><td>Tổ đội công nhân may phụ trách lắp ráp hoàn thiện sản phẩm.</td></tr>
+              <tr><td><b>DT1 – DT8</b></td><td>8 Khung giờ sản xuất</td><td>Các khung giờ theo dõi năng suất chuẩn trong ngày từ 07:30 đến 16:30.</td></tr>
+              <tr><td><b>ETD / ETA</b></td><td>Ngày xuất / Ngày đến dự kiến</td><td>ETD: Ngày xuất xưởng giao hàng; ETA: Ngày hàng vật tư về đến xưởng.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 9. SECTION: FAQ / TROUBLESHOOTING -->
+      <section class="module-section" id="sec-faq" data-role="common">
+        <div class="module-header">
+          <div class="module-title-wrap">
+            <span class="module-tag">HỖ TRỢ</span>
+            <h2 class="module-title">Ma Trận Xử Lý Lỗi Nghiệp Vụ Thường Gặp (FAQ)</h2>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-q">
+            <span>❓ Sự cố 1: Sau khi tạo đơn hàng mới, vì sao trong `MATERIAL › Manage PO` không hiển thị vật tư để tính toán?</span>
+            <span class="faq-icon">▼</span>
+          </div>
+          <div class="faq-a">
+            <b>Nguyên nhân:</b> Mã Style Code của đơn hàng đó chưa được tạo bảng định mức BOM trong `F/G › BOM-Manage`, hoặc BOM đang ở trạng thái nháp chưa bấm nút <b>SAVE</b>.<br>
+            <b>Cách xử lý:</b> Vào menu <code>F/G › BOM-Manage</code>, kiểm tra mã Style, khai báo danh mục vật tư và bắt buộc bấm nút màu xanh lá <b>SAVE</b>. Sau đó quay lại <code>Manage PO</code> chọn lại mã đơn hàng.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-q">
+            <span>❓ Sự cố 2: Đã nhập hàng ở màn hình Inbound nhưng tồn kho trong `MATERIAL › Inventory` không tăng?</span>
+            <span class="faq-icon">▼</span>
+          </div>
+          <div class="faq-a">
+            <b>Nguyên nhân:</b> Người dùng mới chỉ điền số lượng vào cột <code>DELIVERY QTY</code> nhưng quên chưa bấm nút xác nhận chốt sổ.<br>
+            <b>Cách xử lý:</b> Tại màn hình <code>MATERIAL › Inbound</code>, sau khi nhập số lượng và chọn Location, bắt buộc phải bấm nút màu xanh lá <b>APPLYING INBOUND NOW</b> trên thanh công cụ.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-q">
+            <span>❓ Sự cố 3: Nút `MAKE PO` trong màn hình `Manage PO` bị mờ không thể bấm được?</span>
+            <span class="faq-icon">▼</span>
+          </div>
+          <div class="faq-a">
+            <b>Nguyên nhân:</b> Chưa tích chọn các ô checkbox ở đầu dòng vật tư, hoặc các dòng vật tư được tích chọn thuộc nhiều Nhà cung cấp (Supplier) khác nhau.<br>
+            <b>Cách xử lý:</b> Dùng bộ lọc lọc theo từng Nhà cung cấp cụ thể, sau đó tích chọn các dòng vật tư cần mua của nhà cung cấp đó. Nút <b>MAKE PO</b> sẽ sáng lên để bấm.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-q">
+            <span>❓ Sự cố 4: Chuyền may đã làm xong hàng nhưng trên `PRODUCTION › Dashboard-Table` cột Output bằng 0?</span>
+            <span class="faq-icon">▼</span>
+          </div>
+          <div class="faq-a">
+            <b>Nguyên nhân:</b> Bộ lọc ngày (Pick a date) đang chọn sai ngày, hoặc công nhân chưa quét tem mã QR công đoạn qua đầu đọc.<br>
+            <b>Cách xử lý:</b> Kiểm tra lại bộ lọc ngày tại ô <code>Pick a date</code>, chọn đúng ngày hôm nay và bấm <b>Update filter</b>. Đồng thời kiểm tra đầu đọc mã QR tại trạm kiểm đếm.
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>Hệ Thống Cẩm Nang Điện Tử Tương Tác ERP / MRP - Doanh Nghiệp May Túi Xách NEOBAGS (Phiên bản V25.02)</p>
+    <p style="margin-top: 0.35rem; color: #475569;">Tài liệu bảo mật nội bộ. Tuyệt đối không sao chép, lưu trữ công khai hoặc phân phối ra bên ngoài.</p>
+  </footer>
+
+  <!-- FLOATING BACK TO TOP BUTTON -->
+  <button class="btn-back-to-top" id="btnBackToTop" aria-label="Lên đầu trang / Chọn phân hệ khác" title="Lên đầu trang / Chọn phân hệ khác">
+    ⬆ <span>Lên đầu trang</span>
+  </button>
+
+  <!-- FLOATING CHATBOT WIDGET -->
+  <button class="chatbot-btn" id="chatOpenBtn" aria-label="Mở Trợ Lý Ảo MRP">
+    <div class="chat-pulse"></div>
+    💬
+  </button>
+
+  <div class="chat-window" id="chatWindow">
+    <div class="chat-header">
+      <div class="chat-header-info">
+        <div class="chat-status-dot"></div>
+        <div>
+          <div class="chat-header-title">Trợ Lý Ảo MRP &amp; Hỗ Trợ Kỹ Thuật</div>
+          <div class="chat-header-sub">Tra cứu quy trình, nút bấm &amp; Gửi phản hồi Google Sheet</div>
+        </div>
+      </div>
+      <button class="chat-close-btn" id="chatCloseBtn">✕</button>
+    </div>
+
+    <!-- TABS NAVIGATION -->
+    <div class="chat-tabs">
+      <button class="chat-tab-btn active" id="tabBtnChat" onclick="switchMrpTab('chat')">
+        💬 Hỏi đáp tức thì
+      </button>
+      <button class="chat-tab-btn" id="tabBtnSheet" onclick="switchMrpTab('sheet')">
+        📝 Gửi yêu cầu lên Google Sheet
+      </button>
+    </div>
+
+    <!-- TAB 1: INTERACTIVE CHATBOT -->
+    <div class="chat-tab-content active" id="tabContentChat">
+      <div class="chat-messages" id="chatMessages">
+        <div class="chat-msg chat-msg-bot">
+          Chào bạn! Tôi là Trợ lý ảo hỗ trợ tra cứu hệ thống ERP/MRP NEOBAGS. Tôi hỗ trợ trả lời các câu hỏi trọng tâm về:
+          <ul style="margin: 0.5rem 0 0 1.2rem; font-size: 0.85rem;">
+            <li>Nguồn gốc và đích đến của dữ liệu từng màn hình</li>
+            <li>Ý nghĩa và thời điểm bấm các nút (MAKE PO, APPLYING, SAVE, Checkbox EDIT...)</li>
+            <li>Cách tính toán định mức tiêu hao và hao hụt (BOM / Loss)</li>
+            <li>Xử lý các sự cố nghiệp vụ thường gặp</li>
+          </ul>
+          <div class="chat-msg-chips">
+            <span class="chat-chip" onclick="askQuestion('Nút MAKE PO dùng khi nào?')">Nút MAKE PO dùng khi nào?</span>
+            <span class="chat-chip" onclick="askQuestion('Checkbox EDIT trong BOM là gì?')">Checkbox EDIT trong BOM là gì?</span>
+            <span class="chat-chip" onclick="askQuestion('Nhập vật tư ở đâu?')">Nhập vật tư ở đâu?</span>
+            <span class="chat-chip" onclick="askQuestion('Dữ liệu Manage PO lấy từ đâu?')">Dữ liệu Manage PO lấy từ đâu?</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="chat-input-area">
+        <input type="text" class="chat-input" id="chatInput" placeholder="Nhập câu hỏi tra cứu... (VD: Nút SAVE, lỗi không tăng tồn...)">
+        <button class="chat-send-btn" id="chatSendBtn">Gửi</button>
+      </div>
+    </div>
+
+    <!-- TAB 2: GOOGLE SHEET FEEDBACK -->
+    <div class="chat-tab-content" id="tabContentSheet">
+      <div class="sheet-form-container">
+        <div class="sheet-notice">
+          ℹ️ <strong>Kênh hỗ trợ kỹ thuật MRP:</strong> Mọi phản hồi, yêu cầu tính năng hoặc sự cố phát sinh sẽ được truyền thẳng về <strong>Google Sheet dùng chung của Quản trị viên &amp; AI Agent</strong> để theo dõi và xử lý nhanh chóng.
+        </div>
+
+        <div id="mrpSheetStatusMsg" class="sheet-status-alert"></div>
+
+        <div class="form-group-item">
+          <label>Nội dung yêu cầu / Thắc mắc / Báo lỗi MRP: <span style="color:#ef4444;">*</span></label>
+          <textarea id="mrpSheetRequest" rows="4" placeholder="Mô tả cụ thể màn hình, mã đơn hàng/vật tư hoặc lỗi bạn đang gặp phải..."></textarea>
+        </div>
+
+        <div class="form-group-item">
+          <label>Tên Zalo / Số điện thoại liên hệ: <span style="font-weight: normal; color: var(--text-muted); font-size: 0.85rem;">(tùy chọn)</span></label>
+          <input type="text" id="mrpSheetZalo" placeholder="Ví dụ: 0987654321 (để Admin phản hồi trực tiếp)">
+        </div>
+
+        <div class="form-group-item">
+          <label>Bộ phận / Phân xưởng may: <span style="font-weight: normal; color: var(--text-muted); font-size: 0.85rem;">(tùy chọn)</span></label>
+          <input type="text" id="mrpSheetCompany" placeholder="Ví dụ: Kho nguyên phụ liệu / Xưởng may 2">
+        </div>
+
+        <button type="button" class="btn-submit-sheet" id="mrpSheetSubmitBtn" onclick="submitMrpFeedback()">
+          🚀 Gửi phản hồi lên Google Sheet
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCRIPT LOGIC: SEARCH, FILTERS, REAL-TIME CLOCK, AND CHATBOT ENGINE -->
+  <script>
+    // 0. THEME SWITCHER (LIGHT THEME IS DEFAULT)
+    const themeToggleBtn = document.getElementById('themeToggleBtn');
+    const themeIcon = document.getElementById('themeIcon');
+    const themeText = document.getElementById('themeText');
+
+    function applyTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      try {
+        localStorage.setItem('mrp_manual_theme', theme);
+      } catch (e) {}
+      if (theme === 'dark') {
+        if (themeIcon) themeIcon.textContent = '☀️';
+        if (themeText) themeText.textContent = 'Giao diện Sáng';
+      } else {
+        if (themeIcon) themeIcon.textContent = '🌙';
+        if (themeText) themeText.textContent = 'Giao diện Tối';
+      }
+    }
+
+    // Sync UI with current theme on load
+    const activeTheme = document.documentElement.getAttribute('data-theme') || 'light';
+    applyTheme(activeTheme);
+
+    if (themeToggleBtn) {
+      themeToggleBtn.addEventListener('click', () => {
+        const current = document.documentElement.getAttribute('data-theme') || 'light';
+        const nextTheme = current === 'dark' ? 'light' : 'dark';
+        applyTheme(nextTheme);
+      });
+    }
+
+    // 1. REAL-TIME CLOCK
+    function updateClock() {
+      const now = new Date();
+      const h = String(now.getHours()).padStart(2, '0');
+      const m = String(now.getMinutes()).padStart(2, '0');
+      const s = String(now.getSeconds()).padStart(2, '0');
+      const clockEl = document.getElementById('sysClock');
+      if (clockEl) clockEl.textContent = `${h}:${m}:${s}`;
+    }
+    setInterval(updateClock, 1000);
+    updateClock();
+
+    // 2. ROLE FILTER PILLS & SIDEBAR NAVIGATION FILTERING
+    const allRolePills = document.querySelectorAll('.role-pill');
+    const sections = document.querySelectorAll('.module-section, .pipeline-card');
+    const sidebarItems = document.querySelectorAll('#sidebarNav li:not(.sidebar-divider)');
+    const sidebarDividers = document.querySelectorAll('#sidebarNav .sidebar-divider');
+    const sidebarResetBtn = document.getElementById('sidebarResetRole');
+    const btnResetFilter = document.getElementById('btnResetFilter');
+    const statusBox = document.getElementById('sidebarFilterStatus');
+    const badgeText = document.getElementById('filterBadgeText');
+
+    function hasRoleMatch(rolesString, activeRole) {
+      if (activeRole === 'all') return true;
+      const roles = (rolesString || '').toLowerCase().trim().split(/\s+/);
+      return roles.includes(activeRole) || roles.includes('common');
+    }
+
+    function applyRoleFilter(role) {
+      const isFiltered = (role !== 'all');
+
+      // a. Cập nhật trạng thái active của các nút chọn vai trò
+      allRolePills.forEach(p => {
+        p.classList.toggle('active', p.dataset.role === role);
+      });
+
+      // b. Cập nhật thanh trạng thái bộ lọc trong Sidebar
+      if (statusBox && badgeText) {
+        if (isFiltered) {
+          const activeBtn = document.querySelector(`.role-pill[data-role="${role}"]`);
+          const roleLabel = activeBtn ? activeBtn.innerText.replace(/^[^\s]+\s+/, '') : role;
+          badgeText.innerHTML = `Đang lọc: <b>${roleLabel}</b>`;
+          statusBox.style.display = 'flex';
+        } else {
+          statusBox.style.display = 'none';
+        }
+      }
+
+      // c. Lọc các section nội dung chính (Ẩn bớt các mục không liên quan)
+      sections.forEach(sec => {
+        const matches = hasRoleMatch(sec.dataset.role, role);
+        sec.style.display = matches ? 'block' : 'none';
+      });
+
+      // d. ẨN BỚT VÀ ĐÁNH DẤU MỤC LỤC TRONG SIDEBAR
+      let visibleCount = 0;
+      sidebarItems.forEach(li => {
+        const link = li.querySelector('a');
+        const matches = hasRoleMatch(li.dataset.role, role);
+        if (matches) {
+          li.style.display = 'block';
+          visibleCount++;
+          if (link) {
+            if (isFiltered && !li.dataset.role.includes('common')) {
+              link.classList.add('role-matched');
+            } else {
+              link.classList.remove('role-matched');
+            }
+          }
+        } else {
+          li.style.display = 'none';
+          if (link) link.classList.remove('role-matched');
+        }
+      });
+
+      // e. Ẩn divider khi đang lọc để mục lục liền mạch
+      sidebarDividers.forEach(div => {
+        div.style.display = isFiltered ? 'none' : 'block';
+      });
+
+      // f. Cập nhật số lượng hiển thị trong badge trạng thái
+      if (statusBox && badgeText && isFiltered) {
+        badgeText.innerHTML += ` (${visibleCount} mục)`;
+      }
+
+      // g. Cập nhật Scrollspy an toàn
+      updateActiveTOC();
+    }
+
+    allRolePills.forEach(pill => {
+      pill.addEventListener('click', () => {
+        const role = pill.dataset.role;
+        applyRoleFilter(role);
+      });
+    });
+
+    if (sidebarResetBtn) {
+      sidebarResetBtn.addEventListener('click', () => {
+        applyRoleFilter('all');
+      });
+    }
+
+    if (btnResetFilter) {
+      btnResetFilter.addEventListener('click', () => {
+        applyRoleFilter('all');
+      });
+    }
+
+    // 3. GLOBAL SEARCH FILTER
+    const searchInput = document.getElementById('globalSearch');
+    searchInput.addEventListener('input', (e) => {
+      const term = e.target.value.toLowerCase().trim();
+      if (!term) {
+        sections.forEach(sec => sec.style.display = 'block');
+        return;
+      }
+      sections.forEach(sec => {
+        const text = sec.innerText.toLowerCase();
+        if (text.includes(term)) {
+          sec.style.display = 'block';
+        } else {
+          sec.style.display = 'none';
+        }
+      });
+    });
+
+    // Shortcut Ctrl + K for search
+    window.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        searchInput.focus();
+      }
+    });
+
+    // 4. SCROLLSPY / TOC ACTIVE TRACKER (AN TOÀN - KHÔNG CƯỚP THANH CUỘN WINDOW)
+    const tocLinks = Array.from(document.querySelectorAll('#sidebarNav a[href^="#"]'));
+    const trackedItems = tocLinks.map(link => {
+      const id = link.getAttribute('href').substring(1);
+      const el = document.getElementById(id);
+      return { link, el };
+    }).filter(item => item.el !== null);
+
+    function updateActiveTOC() {
+      // Chỉ kiểm tra các phần tử đang thực sự hiển thị (không bị display: none do bộ lọc)
+      const visibleTracked = trackedItems.filter(item => {
+        return item.el && item.el.offsetParent !== null;
+      });
+
+      if (visibleTracked.length === 0) return;
+
+      const scrollY = window.pageYOffset || document.documentElement.scrollTop;
+      const scrollMid = scrollY + 130;
+      let activeItem = null;
+
+      // Nếu ở đầu trang
+      if (scrollY < 80) {
+        activeItem = visibleTracked[0];
+      } 
+      // Nếu đã cuộn đến sát chân trang
+      else if ((window.innerHeight + scrollY) >= document.documentElement.scrollHeight - 60) {
+        activeItem = visibleTracked[visibleTracked.length - 1];
+      } 
+      else {
+        // Tìm phân hệ hiện tại đang nằm trong vùng nhìn thấy
+        for (let i = 0; i < visibleTracked.length; i++) {
+          const item = visibleTracked[i];
+          const top = item.el.offsetTop;
+          const bottom = top + item.el.offsetHeight;
+
+          if (scrollMid >= top && scrollMid < bottom) {
+            activeItem = item;
+            break;
+          } else if (scrollMid >= top) {
+            activeItem = item;
+          }
+        }
+      }
+
+      if (activeItem) {
+        tocLinks.forEach(l => l.classList.remove('active'));
+        activeItem.link.classList.add('active');
+
+        // Cuộn nội bộ thanh sidebar an toàn (CHỈ sửa sidebar.scrollTop, TUYỆT ĐỐI KHÔNG gọi scrollIntoView để tránh cướp thanh cuộn của window)
+        const sidebar = document.querySelector('.sidebar');
+        if (sidebar && sidebar.scrollHeight > sidebar.clientHeight) {
+          const linkTop = activeItem.link.offsetTop;
+          const currentScroll = sidebar.scrollTop;
+          const visibleHeight = sidebar.clientHeight;
+
+          if (linkTop < currentScroll + 20) {
+            sidebar.scrollTop = Math.max(0, linkTop - 30);
+          } else if (linkTop > currentScroll + visibleHeight - 40) {
+            sidebar.scrollTop = linkTop - visibleHeight + 40;
+          }
+        }
+      }
+    }
+
+    // Lắng nghe sự kiện scroll với throttle mượt mà
+    let scrollScheduled = false;
+    window.addEventListener('scroll', () => {
+      if (!scrollScheduled) {
+        window.requestAnimationFrame(() => {
+          updateActiveTOC();
+          scrollScheduled = false;
+        });
+        scrollScheduled = true;
+      }
+    }, { passive: true });
+
+    // Khi người dùng bấm vào một link mục lục: cuộn mượt và highlight tức thì
+    tocLinks.forEach(link => {
+      link.addEventListener('click', (e) => {
+        const id = link.getAttribute('href').substring(1);
+        const target = document.getElementById(id);
+        if (target) {
+          e.preventDefault();
+          tocLinks.forEach(l => l.classList.remove('active'));
+          link.classList.add('active');
+          target.scrollIntoView({ behavior: 'smooth' });
+        }
+      });
+    });
+
+    // FLOATING BACK TO TOP BUTTON
+    const btnBackToTop = document.getElementById('btnBackToTop');
+    if (btnBackToTop) {
+      window.addEventListener('scroll', () => {
+        if (window.scrollY > 300) {
+          btnBackToTop.classList.add('visible');
+        } else {
+          btnBackToTop.classList.remove('visible');
+        }
+      }, { passive: true });
+
+      btnBackToTop.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    }
+
+    // Kích hoạt khi trang tải xong
+    window.addEventListener('DOMContentLoaded', updateActiveTOC);
+    window.addEventListener('resize', updateActiveTOC);
+    updateActiveTOC();
+
+    // 5. ACCORDION FAQ
+    document.querySelectorAll('.faq-q').forEach(q => {
+      q.addEventListener('click', () => {
+        const item = q.parentElement;
+        item.classList.toggle('active');
+      });
+    });
+
+    // 5. SMART CLIENT-SIDE CHATBOT ENGINE
+    const chatBtn = document.getElementById('chatOpenBtn');
+    const chatWin = document.getElementById('chatWindow');
+    const chatClose = document.getElementById('chatCloseBtn');
+    const chatMessages = document.getElementById('chatMessages');
+    const chatInput = document.getElementById('chatInput');
+    const chatSend = document.getElementById('chatSendBtn');
+
+    chatBtn.addEventListener('click', () => chatWin.classList.toggle('open'));
+    chatClose.addEventListener('click', () => chatWin.classList.remove('open'));
+
+    // VIETNAMESE STOP WORDS
+    const STOP_WORDS = new Set([
+      'là', 'của', 'và', 'cho', 'với', 'ở', 'tại', 'trong', 'như', 'thế', 'nào', 
+      'làm', 'sao', 'được', 'gì', 'thì', 'bị', 'do', 'khi', 'sau', 'trước', 'các', 
+      'những', 'cái', 'chiếc', 'một', 'này', 'đó', 'ơi', 'hỏi', 'mình', 'tôi', 'bạn', 
+      'hãy', 'vui', 'lòng', 'vào', 'để', 'có', 'không', 'ai', 'ạ', 'nhe', 'nha'
+    ]);
+
+    // MULTI-TURN CONTEXT TRACKER
+    let activeChatContext = 'general';
+
+    // KNOWLEDGE BASE (30 TOPICS COVERING ALL MODULES, BUTTONS, DATA FLOWS & TROUBLESHOOTING)
+    const KB = [
+      {
+        id: 'code-rm-master',
+        title: 'Khai báo và Quản lý Danh mục R/M Gốc (Code › R/M)',
+        keywords: [
+          'code rm', 'code > rm', 'code ▶ rm', 'code raw material', 'danh mục rm', 'khai báo rm', 
+          'mã rm', 'mã nguyên phụ liệu', 'từ điển vật tư', 'master data rm', 'khai báo mã vải', 
+          'khai báo phụ liệu', 'tạo mã rm mới', 'standard price rm', 'category rm'
+        ],
+        answer: 'Màn hình <b>CODE ▶ R/M</b> (Đường dẫn: <code>/code/rm</code>) là Từ điển Master Data nguyên phụ liệu gốc của toàn bộ nhà máy:<br><br>' +
+          '• <b>Mục đích:</b> Mọi loại vải chính, vải lót, khóa kéo, chỉ may hay thùng carton trước khi đưa vào BOM hoặc đặt mua đều phải có mã định danh tại đây.<br>' +
+          '• <b>Phân loại Category:</b> <code>F</code> (Vải Fabric), <code>T</code> (Phụ liệu Trim), <code>P</code> (Đóng gói Packing), <code>O</code> (Khác Other).<br>' +
+          '• <b>Các nút bấm chính:</b><br>' +
+          '  + <b>+ Add R/M</b> (Xanh lá): Mở popup thêm 1 mã vật tư mới vào hệ thống.<br>' +
+          '  + <b>Template R/M</b> (Vàng cam): Tải file Excel mẫu chuẩn.<br>' +
+          '  + <b>UPLOAD EXCEL</b> (Xanh dương): Nạp hàng loạt hàng trăm mã vật tư từ Excel.<br>' +
+          '  + <b>D/L Excel</b> (Vàng cam): Xuất toàn bộ từ điển R/M ra Excel.<br>' +
+          '  + <b>EDIT</b> (Xanh ngọc): Sửa quy cách, màu sắc, đơn vị tính (YDS/M/PCS) hoặc Standard Price USD.<br>' +
+          '  + <b>DEL</b> (Đỏ): Xóa mã R/M (chỉ xóa được khi mã này chưa từng được đưa vào bất kỳ BOM nào).',
+        chips: ['BOM-List là gì?', 'Upload BOM bằng Excel', 'Checkbox EDIT trong BOM', 'Đưa vật tư lên hệ thống']
+      },
+      {
+        id: 'bom-list-manage',
+        title: 'Quản lý Danh sách Định mức Vật tư (F/G › BOM-List)',
+        keywords: [
+          'bom-list', 'bom list', 'f/g bom list', 'danh sách bom', 'danh sách định mức', 
+          'upload bom', 'template bom', 'nút upload bom', 'revision bom', 'phiên bản bom', 
+          'tìm kiếm bom', 'quản lý bom list'
+        ],
+        answer: 'Màn hình <b>F/G ▶ BOM-List</b> (Đường dẫn: <code>/fg/bom-list</code>) là trung tâm điều phối toàn bộ các bảng định mức sản phẩm của nhà máy:<br><br>' +
+          '• <b>Mục đích:</b> Tra cứu nhanh BOM theo mã Style, quản lý các phiên bản chỉnh sửa <code>REVISION</code> (V_1, V_2, FINAL...), nạp hàng loạt bảng định mức bằng Excel.<br>' +
+          '• <b>Các nút bấm quan trọng:</b><br>' +
+          '  + <b>Template BOM</b> (Vàng cam): Tải file Excel mẫu BOM tiêu chuẩn trắng.<br>' +
+          '  + <b>Upload BOM</b> (Xanh lá): Tải file Excel định mức kỹ thuật lên để nạp BOM hàng loạt nhanh chóng.<br>' +
+          '  + <b>MANAGE</b> (Xanh ngọc ở cuối dòng): <b>Mở trực tiếp trang biên tập chi tiết định mức BOM-Manage</b> của mã hàng đó.<br>' +
+          '  + <b>D/L</b> (Vàng cam): Xuất các bản ghi BOM đã chọn ra file Excel.<br>' +
+          '  + <b>DEL</b> (Đỏ): Xóa các bản nháp BOM không sử dụng.<br>' +
+          '  + <b>Search</b> (Xám đen): Lọc nhanh BOM theo Buyer, Style Code, Style Name hoặc Season.',
+        chips: ['Màn hình BOM-Manage', 'Khai báo Code R/M', 'Checkbox EDIT trong BOM', 'Dữ liệu Manage PO lấy từ đâu?']
+      },
+      {
+        id: 'xem-truoc-bom-import',
+        title: 'Giao diện Xem Trước BOM (BOM Preview) sau khi import file Excel',
+        keywords: [
+          'xem trước bom', 'giao diện xem trước bom', 'bom preview', 'preview bom', 
+          'import file bom', 'sau khi import bom', 'upload bom', 'tải bom lên', 
+          'cửa sổ xem trước bom', 'bảng xem trước bom', 'kiểm tra bom sau import'
+        ],
+        answer: '📋 <b>HƯỚNG DẪN THAO TÁC TRÊN GIAO DIỆN XEM TRƯỚC (BOM PREVIEW) KHI IMPORT FILE EXCEL:</b><br><br>' +
+          'Sau khi bấm nút xanh lá <b>Upload BOM</b> tại màn hình <code>F/G ▶ BOM-List</code> và chọn file Excel, hệ thống sẽ mở cửa sổ <b>BOM Preview</b> để bạn đối soát:<br><br>' +
+          '1. <b>Quy tắc đối soát (Không thể sửa trực tiếp):</b> Bảng xem trước là chế độ <b>Chỉ xem (Read-only Preview)</b>, không cho phép gõ sửa trực tiếp trên giao diện để tránh rủi ro sai lệch dữ liệu. Bạn đối soát kỹ Buyer, Style Code, Revision, định mức CONS và đơn giá.<br>' +
+          '2. <b>Không cần bấm Cancel – Có thể import lại ngay file khác tại chỗ:</b> Nếu phát hiện sai số liệu hoặc có mã vật tư báo lỗi đỏ (Not Match), bạn <b>không cần bấm Cancel để thoát ra</b>. Chỉ cần sửa lại file Excel trên máy (hoặc sang <code>CODE ▶ R/M</code> tạo mã mới), sau đó dùng nút/ô chọn tệp có sẵn ngay trong giao diện xem trước để <b>chọn và import lại ngay 1 file Excel khác</b>, bảng preview sẽ tự động làm mới tức thì.<br>' +
+          '3. <b>Kiểm tra cột Trạng thái R/M:</b><br>' +
+          '   • 🟢 <b>MATCH:</b> Mã R/M đã có chuẩn trong Master Data (<code>CODE ▶ R/M</code>), hợp lệ.<br>' +
+          '   • 🔴 <b>NOT MATCH / NOT FOUND:</b> Mã R/M chưa có trong hệ thống hoặc gõ sai chính tả. Cần nạp lại file đã chỉnh sửa đúng.<br>' +
+          '4. <b>Chốt lưu:</b> Khi toàn bộ dữ liệu đã chuẩn xác 100%, bấm nút màu xanh lá <b>SAVE / IMPORT</b> để ghi nhận chính thức vào hệ thống.',
+        chips: ['Màn hình BOM-Manage', 'Checkbox EDIT trong BOM', 'Khai báo Code R/M', 'Tính toán nhu cầu Manage PO']
+      },
+      {
+        id: 'nhap-vat-tu-o-dau',
+        title: 'Nhập vật tư ở đâu? (Nhập kho Inbound vs Khai báo mã R/M)',
+        keywords: [
+          'nhập vật tư ở đâu', 'nhập vật tư', 'nhập kho vật tư', 'nhập nvl', 'nhập nguyên phụ liệu', 
+          'nhập hàng ở đâu', 'nhập kho ở đâu', 'tiếp nhận vật tư', 'đưa vật tư vào kho', 
+          'vào kho vật tư', 'nhập hàng ncc', 'tạo mã vật tư ở đâu', 'khai báo vật tư ở đâu',
+          'vào vật tư ở đâu', 'nhập nvl ở đâu'
+        ],
+        answer: 'Tùy theo nhu cầu thực tế của bạn, hệ thống chia việc <b>"nhập vật tư"</b> thành 3 nghiệp vụ rõ ràng tại 3 màn hình khác nhau:<br><br>' +
+          '1. <b>NHẬP KHO LÔ HÀNG THỰC TẾ TỪ NCC (Ghi tăng tồn kho):</b><br>' +
+          '   • <b>Vị trí Menu:</b> <code>MATERIAL ▶ Inbound</code> (Đường dẫn: <code>/material/inbound</code>).<br>' +
+          '   • <b>Thao tác:</b> Nhập mã <code>MATERIAL PO#</code>, điền số lượng thực nhận vào cột <code>DELIVERY QTY</code>, chọn vị trí kệ tại <code>LOCATION</code>, và <b>BẮT BUỘC BẤM</b> nút màu xanh lá <b>APPLYING INBOUND NOW</b> để chính thức tăng tồn kho hệ thống.<br><br>' +
+          '2. <b>KHAI BÁO MÃ NGUYÊN PHỤ LIỆU MỚI (Master Data):</b><br>' +
+          '   • <b>Vị trí Menu:</b> <code>CODE ▶ R/M</code> (Đường dẫn: <code>/code/rm</code>).<br>' +
+          '   • <b>Thao tác:</b> Dùng khi doanh nghiệp có loại vải, khóa, phụ liệu mới chưa từng có trên hệ thống. Khai báo mã R/M (RMF..., RMT...), Tên, Quy cách, Màu, Đơn vị tính và Đơn giá tiêu chuẩn.<br><br>' +
+          '3. <b>THÊM VẬT TƯ VÀO ĐỊNH MỨC BOM CỦA MÃ HÀNG:</b><br>' +
+          '   • <b>Vị trí Menu:</b> <code>F/G ▶ BOM-Manage</code>.<br>' +
+          '   • <b>Thao tác:</b> Tick vào checkbox <b>EDIT</b> trên thanh Toolbar, sau đó bấm nút màu xanh lá <b>+ Add R/M</b> tại cột R/M Name.',
+        chips: ['Nút APPLYING INBOUND NOW', 'Tại sao nhập kho không tăng tồn?', 'Khai báo Master Data R/M', 'Xem tồn kho Inventory']
+      },
+      {
+        id: 'dua-vat-tu-len-he-thong',
+        title: 'Đưa vật tư lên hệ thống (Khai báo Danh mục Master Data vs Upload BOM)',
+        keywords: [
+          'đưa vật tư lên hệ thống', 'đưa vật tư lên', 'tải vật tư lên hệ thống', 'up vật tư lên hệ thống', 
+          'upload vật tư', 'tạo danh mục vật tư', 'khai báo vật tư mới', 'thêm vật tư mới vào hệ thống', 
+          'đăng ký vật tư', 'master data rm', 'đưa nvl lên hệ thống', 'còn đưa vật tư lên hệ thống thì sao'
+        ],
+        answer: 'Để <b>đưa dữ liệu vật tư lên hệ thống</b>, bạn thực hiện theo 2 cấp độ tùy theo mục đích nghiệp vụ:<br><br>' +
+          '1. <b>CẤP ĐỘ 1: KHAI BÁO DANH MỤC VẬT TƯ GỐC (MASTER DATA R/M)</b><br>' +
+          '   • <b>Màn hình:</b> <code>CODE ▶ R/M</code> (Đường dẫn: <code>/code/rm</code>).<br>' +
+          '   • <b>Ý nghĩa:</b> Đưa loại vật tư mới vào từ điển dùng chung toàn công ty trước khi đưa vào sản xuất.<br>' +
+          '   • <b>Các trường cần nhập:</b> Phân loại <code>Category</code> (F: Vải, T: Phụ liệu Trim, P: Đóng gói Packing, O: Khác), Mã <code>R/M Code</code> (RMF..., RMT...), Tên tiếng Anh kỹ thuật, Quy cách <code>Specification</code>, Màu sắc, Đơn vị tính <code>Unit</code> (YDS, M, PCS, CON...), Nhà cung cấp và Đơn giá tiêu chuẩn (Standard Price USD).<br><br>' +
+          '2. <b>CẤP ĐỘ 2: ĐƯA ĐỊNH MỨC VẬT TƯ CỦA SẢN PHẨM LÊN HỆ THỐNG (BOM)</b><br>' +
+          '   • <b>Cách 1 (Nhanh bằng Excel):</b> Vào <code>F/G ▶ BOM-List</code>, bấm nút vàng <b>Template BOM</b> để tải file mẫu Excel, điền danh sách vật tư theo mẫu rồi bấm nút xanh lá <b>Upload BOM</b> để nạp hàng loạt.<br>' +
+          '   • <b>Cách 2 (Nhập trực tiếp trên Web):</b> Vào <code>F/G ▶ BOM-Manage</code>, tick chọn checkbox <b>EDIT</b> trên đầu trang, bấm nút xanh lá <b>+ Add R/M</b> để tra cứu mã R/M từ danh mục gốc và chèn vào cấu trúc sản phẩm, nhập định mức <code>CONS</code>, giá <code>U/PRICE</code> và bấm <b>✔ SAVE</b>.',
+        chips: ['Upload BOM bằng Excel', 'Khai báo CODE R/M', 'Checkbox EDIT trong BOM', 'Tính toán nhu cầu Manage PO']
+      },
+      {
+        id: 'manage-po',
+        title: 'Tính toán nhu cầu vật tư (Manage PO)',
+        keywords: ['manage po', 'tính toán mrp', 'mrp', 'nhu cầu mrp', 'tính toán nhu cầu', 'chạy mrp', 'cân đối vật tư', 'đặt mua vật tư theo po'],
+        answer: 'Màn hình <b>MATERIAL ▶ Manage PO</b> là trung tâm tính toán MRP. Hệ thống lấy: (Sản lượng PO) × (Định mức BOM) + (% Hao hụt Loss) - (Tồn kho Assign) = <b>Số lượng cần đặt mua [ORDER QTY]</b>.<br>Sau khi kiểm tra giá và ngày hẹn giao, bạn tick chọn vật tư và bấm nút màu xanh lá <b>MAKE PO</b>.',
+        chips: ['Nút MAKE PO dùng khi nào?', 'Dữ liệu Manage PO lấy từ đâu?', 'Gán tồn kho Assign là gì?']
+      },
+      {
+        id: 'make-po-btn',
+        title: 'Nút MAKE PO',
+        keywords: ['nút make po', 'make po', 'bấm make po', 'tạo po vật tư', 'đặt hàng ncc'],
+        answer: 'Nút <b>MAKE PO</b> (màu xanh lá) nằm tại cột Supplier trên màn hình <code>MATERIAL › Manage PO</code>.<br>• <b>Chức năng:</b> Gom các dòng vật tư đã tick chọn của cùng 1 Nhà cung cấp để sinh mã đơn mua <code>MATERIAL PO#</code> chính thức gửi NCC.<br>• <b>Lưu ý:</b> Nếu nút bị mờ, hãy kiểm tra xem bạn đã tick chọn checkbox đầu dòng chưa, và các dòng chọn có cùng một Nhà cung cấp hay không.',
+        chips: ['Làm gì tiếp theo sau khi Make PO?', 'Nút DEL PO dùng khi nào?']
+      },
+      {
+        id: 'data-source-manage-po',
+        title: 'Nguồn dữ liệu của màn hình Manage PO',
+        keywords: ['manage po lấy từ đâu', 'dữ liệu manage po', 'nguồn manage po', 'nguồn gốc manage po'],
+        answer: 'Dữ liệu bảng <code>MATERIAL › Manage PO</code> được hợp nhất từ 3 nguồn:<br>1. <b>Sản lượng & Mã hàng:</b> Lấy từ <code>F/G › Buyer order</code> theo mã <code>NEO PO#</code>.<br>2. <b>Định mức tiêu hao:</b> Lấy từ bảng <code>F/G › BOM-Manage</code>.<br>3. <b>Tồn kho sẵn có:</b> Lấy từ phân hệ <code>MATERIAL › Inventory</code> để tính toán số lượng bù trừ (Assign).',
+        chips: ['Làm gì tiếp theo?', 'Cách chỉnh hao hụt Loss %?']
+      },
+      {
+        id: 'checkbox-edit-bom',
+        title: 'Checkbox EDIT trong BOM-Manage (Công tắc mở khóa sửa định mức)',
+        keywords: [
+          'checkbox edit', 'checkbox edit trong bom', 'checkbox edit trong bom manage', 
+          'checkbox trong bom manage', 'checkbox edit là gì', 'nút edit trong bom', 'edit bom', 
+          'chkeditbom', 'mở khóa sửa bom', 'tại sao không sửa được bom', 'cách sửa bom', 
+          'sửa định mức', 'chỉnh sửa bom', 'edit mode', 'chkallitem', 'chkitem', 'xóa dòng bom',
+          'checkbox bom manage', 'checkbox edit bom'
+        ],
+        answer: '<b>Checkbox EDIT</b> (nằm trên thanh Toolbar đầu trang của màn hình <code>F/G ▶ BOM-Manage</code>, cạnh nút <i>D/L BOM</i>) chính là <b>CÔNG TẮC CHUYỂN ĐỔI CHẾ ĐỘ BIÊN TẬP (Edit Mode Switch)</b> của bảng định mức:<br><br>' +
+          '• <b>Mặc định (Chưa tick):</b> Hệ thống khóa cứng 100% bảng BOM ở chế độ Chỉ xem (Read-only) an toàn để chống người dùng vô tình bấm nhầm làm sai lệch định mức kỹ thuật.<br><br>' +
+          '• <b>Khi bạn TICK CHỌN [✔] EDIT, 3 thay đổi sẽ diễn ra tức thì:</b><br>' +
+          '  1. <b>Xuất hiện 2 nút điều khiển:</b> Nút xanh lá <b>✔ SAVE</b> (để lưu dữ liệu vào CSDL) và nút xám <b>CANCEL</b> (để hủy bỏ chỉnh sửa, hỏi xác nhận <i>Are you sure?</i>). Các nút xem thông thường (Open BOM, Basic info, D/L BOM...) tạm thời bị ẩn đi.<br>' +
+          '  2. <b>Mở khóa chỉnh sửa trực tiếp (Inline Editing):</b> Cho phép click trực tiếp vào số để sửa tại các cột: <code>CONS</code> (Định mức tiêu hao), <code>U/PRICE</code> (Đơn giá), <code>CURRENCY</code> (Tiền tệ) và <code>REMARK (BOM)</code>.<br>' +
+          '  3. <b>Kích hoạt tính năng Thêm & Xóa vật tư:</b><br>' +
+          '     - Xuất hiện nút màu xanh lá <b>+ Add R/M</b> ở cột R/M Name để thêm vật tư mới.<br>' +
+          '     - Xuất hiện cột tác vụ <b>DEL</b> ngoài cùng bên phải gồm nút đỏ <b>DEL</b>, checkbox tiêu đề <code>chkAllItem</code> (chọn tất cả dòng) và các checkbox con <code>chkItem</code> ở từng dòng để xóa các dòng vật tư không dùng.<br><br>' +
+          '⚠️ <i>Sau khi sửa xong, bắt buộc bấm <b>✔ SAVE</b> để lưu vào CSDL, hoặc bấm <b>CANCEL</b> để hoàn tác!</i>',
+        chips: ['Khi nào bấm nút SAVE?', 'Nút + Add R/M', 'Xóa dòng trong BOM', 'Dữ liệu BOM chuyển đi đâu?']
+      },
+      {
+        id: 'bom-save-btn',
+        title: 'Lập và Lưu Định mức (BOM-Manage)',
+        keywords: ['bom', 'lập bom', 'định mức', 'nút save bom', 'save bom', 'quản lý bom', 'bom-manage'],
+        answer: 'Màn hình <b>F/G ▶ BOM-Manage</b> dùng để khai báo 100% nguyên phụ liệu cấu thành sản phẩm (Vải, Trim, Packing...).<br>• <b>Bước 1:</b> Tick vào checkbox <b>EDIT</b> trên thanh Toolbar để mở khóa chế độ sửa.<br>• <b>Bước 2:</b> Bấm <b>+ Add R/M</b> để thêm vật tư, hoặc click vào các ô <code>CONS</code>, <code>U/PRICE</code> để sửa định mức và giá.<br>• <b>Bước 3:</b> Bắt buộc bấm nút màu xanh lá <b>✔ SAVE</b> trên đầu trang để lưu dữ liệu. Nếu không bấm SAVE, dữ liệu sẽ không đồng bộ sang màn hình Manage PO!',
+        chips: ['Checkbox EDIT trong BOM là gì?', 'Nút + Add R/M', 'Color Selector là gì?', 'Dữ liệu BOM chuyển đi đâu?']
+      },
+      {
+        id: 'inbound-applying',
+        title: 'Quy trình Nhập kho Inbound & Các bước cần làm',
+        keywords: [
+          'các bước cần làm của inbound', 'các bước inbound', 'quy trình inbound', 'inbound cần nhấn nút nào', 
+          'nhập kho cần bấm nút nào', 'sau khi nhấn applying inbound now', 'sau khi bấm applying inbound now làm gì', 
+          'sau khi nhấn nút ở inbound', 'nhập kho', 'nhập kho ở đâu', 'inbound', 'applying inbound now', 
+          'tăng tồn kho', 'nhận hàng ncc', 'quên bấm applying', 'nhận hàng vật tư', 'nhập kho vật tư thực tế'
+        ],
+        answer: '<b>QUY TRÌNH 5 BƯỚC NHẬP KHO INBOUND CHUẨN XÁC:</b><br><br>' +
+          '• <b>Bước 1:</b> Vào menu <code>MATERIAL ▶ Inbound</code> (Đường dẫn: <code>/material/inbound</code>).<br>' +
+          '• <b>Bước 2:</b> Nhấn nút màu xanh lá <b>+ ADD</b> cạnh cột MATERIAL PO#, sau đó gõ mã <code>MATERIAL PO#</code>. Hệ thống sẽ <b>tự động nạp 100%</b> tên NCC, tên vật tư, số lượng đặt mua <code>ORDER QTY</code> và số lượng còn nợ <code>BALANCE QTY</code>.<br>' +
+          '• <b>Bước 3:</b> Đối chiếu hàng thực nhận, nhập số lượng đếm được vào ô <b>DELIVERY QTY</b>.<br>' +
+          '• <b>Bước 4:</b> Bắt buộc nhấp vào dropdown tại cột <b>LOCATION</b> để chọn vị trí kệ kho cất hàng (Ví dụ: Kệ A1-02, Kho Vải K1...).<br>' +
+          '• <b>Bước 5 (Nhấn nút chốt):</b> Rà soát lại rồi <b>nhấn nút màu xanh lá APPLYING INBOUND NOW</b> ở đầu trang.<br><br>' +
+          '🔔 <b>SAU KHI NHẤN NÚT NÀY, CẦN LÀM GÌ TIẾP THEO?</b><br>' +
+          '1. Hệ thống hiện thông báo thành công <i>"Inbound Applied Successfully!"</i> và khóa chốt sổ dòng vừa nhập.<br>' +
+          '2. <b>Vào <code>MATERIAL ▶ Inventory</code> đối soát:</b> Kiểm tra xem cột <code>IN</code> và <code>INVENTORY</code> (tồn khả dụng) đã tăng đúng số lượng vừa nhập và đúng vị trí kệ <code>LOCATION</code> chưa.<br>' +
+          '3. <b>Vào <code>MATERIAL ▶ Manage PO</code> đối soát:</b> Kiểm tra khối <code>DELIVERY</code> xem cột <code>IN</code> đã tăng và cột nợ <code>BAL</code> đã giảm tương ứng chưa.<br>' +
+          '4. Báo cho Quản đốc xưởng may và bộ phận Kế hoạch (PMC) biết vật tư đã sẵn sàng để xuất cấp tại màn hình <code>Outbound</code>.',
+        chips: ['Tại sao nhập kho không tăng tồn?', 'Xem tồn kho Inventory', 'Quy trình xuất kho Outbound', 'Kiểm tra Manage PO']
+      },
+      {
+        id: 'outbound-applying',
+        title: 'Quy trình Xuất kho Outbound & Các bước cần làm',
+        keywords: [
+          'các bước xuất kho', 'quy trình outbound', 'outbound cần nhấn nút nào', 'sau khi nhấn applying outbound now', 
+          'sau khi bấm applying outbound now làm gì', 'xuất kho', 'outbound', 'applying outbound now', 
+          'xuất cho chuyền', 'cấp phát vật tư'
+        ],
+        answer: '<b>QUY TRÌNH 5 BƯỚC XUẤT KHO CẤP PHÁT (OUTBOUND):</b><br><br>' +
+          '• <b>Bước 1:</b> Vào menu <code>MATERIAL ▶ Outbound</code> (Đường dẫn: <code>/material/Outbound</code>).<br>' +
+          '• <b>Bước 2:</b> <b>Nhấn nút màu xanh lá + ADD/EDIT STYLE</b> trên thanh công cụ. Trong popup hiện ra, chọn mã đơn hàng <code>NEO PO#</code> và mã <code>Style</code> cần may. Hệ thống sẽ tự động nạp danh sách vật tư theo BOM, hiển thị nhu cầu <code>CALC. QTY</code> và tồn kho hiện có <code>STOCK</code>.<br>' +
+          '• <b>Bước 3:</b> Tại cột <b>TO BE OUT QTY</b>, nhập số lượng vải/phụ liệu thực tế bàn giao cho chuyền (lưu ý không vượt quá cột <code>STOCK</code>).<br>' +
+          '• <b>Bước 4:</b> Nhập tên Chuyền may hoặc Tổ nhận hàng tại cột <b>REMARK</b>.<br>' +
+          '• <b>Bước 5 (Nhấn nút chốt):</b> <b>Nhấn nút màu xanh lá APPLYING OUTBOUND NOW</b> trên đầu trang.<br><br>' +
+          '🔔 <b>SAU KHI NHẤN NÚT NÀY, CẦN LÀM GÌ TIẾP THEO?</b><br>' +
+          '1. Hệ thống báo <i>"Outbound Applied Successfully!"</i> và trừ số lượng tồn ngay lập tức.<br>' +
+          '2. <b>Vào <code>MATERIAL ▶ Inventory</code> đối soát:</b> Kiểm tra cột <code>OUT</code> đã tăng lên và cột <code>INVENTORY</code> đã bị giảm trừ đúng số lượng vừa xuất.<br>' +
+          '3. Cho Tổ trưởng chuyền may ký nhận vào phiếu xuất kho bàn giao.<br>' +
+          '4. Sang màn hình <code>PRODUCTION ▶ Schedule-Manage</code> và <code>Dashboard-Table</code> để theo dõi tiến độ may.',
+        chips: ['Xem tồn kho sau khi xuất?', 'Kiểm tra tiến độ chuyền may?', 'In tem mã QR công đoạn']
+      },
+      {
+        id: 'inventory-valuation',
+        title: 'Quản lý tồn kho & Định giá USD (Inventory)',
+        keywords: ['tồn kho', 'inventory', 'định giá kho', 'std price', 'giá trị kho', 'physical inventory'],
+        answer: 'Màn hình <b>MATERIAL ▶ Inventory</b> theo dõi toàn bộ tài sản kho:<br>• <b>IN / OUT:</b> Số lượng nhập và xuất lũy kế.<br>• <b>PHYSICAL INVENTORY:</b> Số lượng tồn kho thực tế đếm được khi kiểm kê.<br>• <b>INVENTORY:</b> Tồn kho sổ sách có thể sử dụng (khả dụng).<br>• <b>STD PRICE AMOUNT(USD):</b> Giá trị tồn kho quy đổi ra tiền USD (Số lượng × Đơn giá tiêu chuẩn) phục vụ báo cáo tài chính.',
+        chips: ['Lịch sử vật tư HISTORY', 'Cách xuất file Excel tồn kho?']
+      },
+      {
+        id: 'schedule-qr',
+        title: 'Lập lịch sản xuất & In mã QR (Schedule-Manage)',
+        keywords: ['kế hoạch', 'xếp chuyền', 'schedule', 'in mã qr', 'nút qr', 'tem qr', 'bundle tag'],
+        answer: 'Tại màn hình <b>PRODUCTION ▶ Schedule-Manage</b>:<br>• Bấm nút <b>Schedule</b> (màu xanh lá) tại từng đơn hàng để chọn Chuyền may (Line), ngày Start, ngày End và chỉ tiêu Qty.<br>• Tick chọn các PO chuẩn bị vào chuyền và bấm nút màu xanh dương <b>QR</b> trên tiêu đề cột để in hàng loạt tem mã QR công đoạn (Travel Ticket) dán theo bó bán thành phẩm.',
+        chips: ['Theo dõi sản lượng từng giờ DT1-DT8', 'Tại sao quét QR không lên sản lượng?']
+      },
+      {
+        id: 'dashboard-hourly',
+        title: 'Giám sát năng suất từng giờ (Dashboard-Table DT1-DT8)',
+        keywords: ['dashboard', 'dt1', 'dt2', 'dt8', 'sản lượng từng giờ', 'năng suất chuyền', 'theo dõi giờ'],
+        answer: 'Màn hình <b>PRODUCTION ▶ Dashboard-Table</b> cho phép Quản đốc theo dõi sản lượng thực tế qua 8 khung giờ chuẩn (DT1: 07:30 đến DT8: 16:30 + EXTRA tăng ca).<br>Số liệu tự động nhảy thời gian thực mỗi khi công nhân quét mã QR tại các trạm kiểm đếm đầu/cuối chuyền.',
+        chips: ['Lỗi sản lượng bằng 0', 'Top lỗi phế phẩm Top Defect?']
+      },
+      {
+        id: 'error-zero-output',
+        title: 'Lỗi cột Output hiển thị bằng 0',
+        keywords: ['lỗi output bằng 0', 'không nhảy sản lượng', 'output 0', 'sản lượng không lên'],
+        answer: 'Nếu chuyền may đã làm xong hàng nhưng trên <code>Dashboard-Table</code> hiển thị 0:<br>1. Kiểm tra ô <b>Pick a date</b> xem đã chọn đúng ngày hôm nay chưa, sau đó bấm <b>Update filter</b>.<br>2. Kiểm tra lại thiết bị đọc mã QR tại chuyền xem công nhân đã quét tem QR in từ màn hình <code>Schedule-Manage</code> hay chưa.',
+        chips: ['In lại mã QR', 'Xem lịch chuyền Schedule']
+      },
+      {
+        id: 'error-make-po-disabled',
+        title: 'Lỗi nút MAKE PO bị mờ không bấm được',
+        keywords: ['nút make po bị mờ', 'không bấm được make po', 'make po disabled', 'lỗi make po'],
+        answer: 'Nút <b>MAKE PO</b> bị mờ do 2 nguyên nhân:<br>1. Bạn chưa tick chọn ô checkbox ở đầu các dòng vật tư.<br>2. Các dòng vật tư được tick chọn thuộc <b>nhiều Nhà cung cấp khác nhau</b> (mỗi đơn mua chỉ phát hành cho 1 NCC duy nhất).<br>👉 <b>Cách khắc phục:</b> Lọc theo từng NCC, sau đó tick chọn các dòng cần mua của NCC đó.',
+        chips: ['Quy trình đặt mua vật tư?', 'Quản lý PO Status?']
+      },
+      {
+        id: 'buyer-order-add',
+        title: 'Tạo đơn hàng mới (+ Add PO)',
+        keywords: ['tạo đơn hàng', 'add po', 'nhập đơn hàng', 'buyer order', 'tạo neo po'],
+        answer: 'Để tạo đơn hàng mới:<br>1. Vào <b>F/G ▶ Buyer order</b>, bấm nút màu xanh lá <b>+ Add PO</b>.<br>2. Điền thông tin: Buyer, NEO PO#, Buyer PO#, PIC, Order Date, ETD.<br>3. Thêm chi tiết mã hàng: Style Code, Name, Color, Season, Order Qty, FOB/CMT price.<br>4. Bấm <b>SAVE</b> để hoàn tất tạo đơn hàng.',
+        chips: ['Tải đơn hàng bằng Excel', 'Lập BOM cho đơn hàng mới?']
+      },
+      {
+        id: 'data-source-manage-po',
+        title: 'Dữ liệu Manage PO lấy từ đâu?',
+        keywords: ['dữ liệu manage po lấy từ đâu', 'manage po lấy từ đâu', 'nguồn dữ liệu manage po', 'dữ liệu tính mrp lấy từ đâu'],
+        answer: '📊 <b>Nguồn gốc dữ liệu của màn hình MATERIAL ▶ Manage PO:</b><br><br>Dữ liệu tính nhu cầu vật tư (MRP) được hệ thống tổng hợp tự động từ 3 nguồn chính:<br>1. <b>Số lượng đơn hàng:</b> Lấy từ cột <code>Order Qty</code> trong màn hình <b>F/G ▶ Buyer order</b>.<br>2. <b>Định mức tiêu hao &amp; Tỷ lệ hao hụt:</b> Lấy từ công thức <code>Gross Yield / (1 + Loss Rate%)</code> đã được duyệt tại <b>F/G ▶ BOM-Manage</b>.<br>3. <b>Tồn kho khả dụng hiện tại:</b> Lấy từ số lượng <code>INVENTORY</code> thực tế trong màn hình <b>MATERIAL ▶ Inventory</b>.<br><br>👉 <b>Công thức hệ thống tính:</b><br><code>Nhu cầu đặt mua (Purchase Qty) = (Order Qty × Gross Yield) - Tồn kho khả dụng - Hàng đang trên đường về</code>.',
+        chips: ['Nút MAKE PO dùng khi nào?', 'Lập BOM định mức']
+      },
+      {
+        id: 'data-source-outbound',
+        title: 'Dữ liệu Outbound lấy từ đâu?',
+        keywords: ['dữ liệu outbound lấy từ đâu', 'outbound lấy từ đâu', 'nguồn dữ liệu xuất kho', 'dữ liệu xuất vật tư lấy từ đâu'],
+        answer: '📦 <b>Nguồn gốc dữ liệu của màn hình MATERIAL ▶ Outbound (Xuất kho vật tư):</b><br><br>Dữ liệu danh sách cần xuất cấp cho chuyền may được đồng bộ từ:<br>1. <b>Kế hoạch sản xuất &amp; Xếp chuyền:</b> Màn hình <b>PRODUCTION ▶ Schedule-Manage</b> (xác định ngày chuyền vào hàng và sản lượng cần may).<br>2. <b>Định mức BOM chi tiết:</b> Hệ thống tra cứu theo mã Style trong <b>BOM-Manage</b> để biết chính xác từng loại vải, chỉ, khóa kéo cần xuất.<br>3. <b>Số lượng đã nhập kho (Inbound):</b> Thủ kho chỉ có thể xuất các cuộn/thùng vật tư đã được bấm <code>APPLYING INBOUND NOW</code> và có mã Barcode/Roll No hợp lệ trong kho.',
+        chips: ['Quy trình xuất kho Outbound', 'Lỗi không đủ tồn để xuất']
+      },
+      {
+        id: 'next-step-general',
+        title: 'Làm gì tiếp theo?',
+        keywords: ['làm gì tiếp theo', 'tiếp theo làm gì', 'bước tiếp theo', 'sau đó làm gì'],
+        answer: function(ctx) {
+          switch(ctx) {
+            case 'buyer-order':
+              return 'Sau khi hoàn tất tạo đơn hàng <code>Buyer order</code>, bước tiếp theo là vào <b>F/G ▶ BOM-Manage</b> để lập định mức vật tư kỹ thuật cho mã Style đó.';
+            case 'bom-manage':
+              return 'Sau khi hoàn tất và bấm SAVE trong <code>BOM-Manage</code>, bước tiếp theo là vào <b>MATERIAL ▶ Manage PO</b> để chạy động cơ MRP tính toán nhu cầu mua hàng.';
+            case 'manage-po':
+              return 'Sau khi bấm <code>MAKE PO</code> phát hành đơn mua vật tư, bước tiếp theo là theo dõi tiến độ tại <b>MATERIAL ▶ PO Status</b> và sẵn sàng đón nhận hàng tại <b>MATERIAL ▶ Inbound</b>.';
+            case 'inbound':
+              return 'Sau khi bấm <code>APPLYING INBOUND NOW</code> để tăng tồn kho, bước tiếp theo là vào <b>MATERIAL ▶ Outbound</b> xuất cấp vật tư cho chuyền hoặc vào <b>PRODUCTION ▶ Schedule-Manage</b> xếp lịch may.';
+            case 'schedule':
+              return 'Sau khi xếp lịch và in tem mã <code>QR</code>, chuyền may bắt đầu vào hàng và Quản đốc mở <b>PRODUCTION ▶ Dashboard-Table</b> để giám sát sản lượng từng giờ (DT1-DT8).';
+            default:
+              return 'Quy trình chuẩn tiếp nối: <b>[1. Đơn hàng Buyer Order] ➔ [2. Định mức BOM] ➔ [3. Tính nhu cầu Manage PO] ➔ [4. Nhập kho Inbound] ➔ [5. Xuất xưởng Outbound] ➔ [6. Xếp chuyền Schedule] ➔ [7. Giám sát Giờ Dashboard]</b>.<br>Bạn đang thao tác ở phân hệ nào để tôi chỉ dẫn bước tiếp theo chính xác nhất?';
+          }
+        },
+        chips: ['Quy trình từ đầu đến cuối', 'Đơn hàng (Buyer Order)', 'Tính MRP (Manage PO)']
+      }
+    ];
+
+    // CẤU HÌNH GOOGLE APPS SCRIPT DÙNG CHUNG VỚI HRM
+    const GOOGLE_SHEET_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbwZy_F3H1rOyASlRcQ232udKlspUlb-3mGLKhCGPlBSz7tfdxPYf0H0WvnHDcbhfY5N/exec";
+
+    // TABS SWITCHER (CHAT VS GOOGLE SHEET)
+    window.switchMrpTab = function(tabName) {
+      const btnChat = document.getElementById('tabBtnChat');
+      const btnSheet = document.getElementById('tabBtnSheet');
+      const contentChat = document.getElementById('tabContentChat');
+      const contentSheet = document.getElementById('tabContentSheet');
+
+      if (tabName === 'sheet') {
+        btnChat.classList.remove('active');
+        btnSheet.classList.add('active');
+        contentChat.classList.remove('active');
+        contentSheet.classList.add('active');
+      } else {
+        btnSheet.classList.remove('active');
+        btnChat.classList.add('active');
+        contentSheet.classList.remove('active');
+        contentChat.classList.add('active');
+      }
+    };
+
+    // FORM TIẾP NHẬN PHẢN HỒI GỬI LÊN GOOGLE SHEET
+    window.submitMrpFeedback = function() {
+      const reqInput = document.getElementById('mrpSheetRequest');
+      const zaloInput = document.getElementById('mrpSheetZalo');
+      const compInput = document.getElementById('mrpSheetCompany');
+      const statusMsg = document.getElementById('mrpSheetStatusMsg');
+      const submitBtn = document.getElementById('mrpSheetSubmitBtn');
+
+      const requestVal = reqInput ? reqInput.value.trim() : '';
+      const zaloVal = zaloInput ? zaloInput.value.trim() : '';
+      const companyVal = compInput ? compInput.value.trim() : '';
+
+      if (!requestVal) {
+        if (statusMsg) {
+          statusMsg.className = 'sheet-status-alert error';
+          statusMsg.style.display = 'block';
+          statusMsg.innerHTML = '⚠️ Vui lòng nhập nội dung thắc mắc hoặc sự cố MRP của bạn!';
+        }
+        if (reqInput) reqInput.focus();
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = '⏳ Đang truyền dữ liệu đến Google Sheet...';
+      if (statusMsg) statusMsg.style.display = 'none';
+
+      // Chuyển sang tab chat để tạo bubble tiến trình
+      switchMrpTab('chat');
+      const pendingBubble = document.createElement('div');
+      pendingBubble.className = 'chat-msg chat-msg-bot';
+      pendingBubble.innerHTML = `⏳ <em>Đang gửi yêu cầu hỗ trợ MRP đến Google Sheet của Quản trị viên...</em>`;
+      chatMessages.appendChild(pendingBubble);
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+
+      // Chuẩn bị FormData với system = 'MRP'
+      const formData = new FormData();
+      formData.append('system', 'MRP');
+      formData.append('request', requestVal);
+      formData.append('zalo', zaloVal || 'Ẩn danh');
+      formData.append('company', companyVal || 'MRP User');
+      formData.append('timestamp', new Date().toLocaleString('vi-VN'));
+      formData.append('url', window.location.href);
+
+      // Lưu tạm LocalStorage
+      try {
+        const history = JSON.parse(localStorage.getItem('mrp_sheet_feedbacks') || '[]');
+        history.push({
+          system: 'MRP',
+          request: requestVal,
+          zalo: zaloVal,
+          company: companyVal,
+          time: new Date().toISOString()
+        });
+        localStorage.setItem('mrp_sheet_feedbacks', JSON.stringify(history));
+      } catch(e) {}
+
+      // Gửi Fetch (mode: no-cors)
+      if (GOOGLE_SHEET_WEBAPP_URL && GOOGLE_SHEET_WEBAPP_URL.startsWith('http')) {
+        fetch(GOOGLE_SHEET_WEBAPP_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          body: formData
+        })
+        .then(() => {
+          finishMrpSubmission(pendingBubble, zaloVal);
+        })
+        .catch(() => {
+          finishMrpSubmission(pendingBubble, zaloVal);
+        });
+      } else {
+        finishMrpSubmission(pendingBubble, zaloVal);
+      }
+    };
+
+    function finishMrpSubmission(bubbleElem, zaloVal) {
+      const submitBtn = document.getElementById('mrpSheetSubmitBtn');
+      const reqInput = document.getElementById('mrpSheetRequest');
+      const zaloInput = document.getElementById('mrpSheetZalo');
+      const compInput = document.getElementById('mrpSheetCompany');
+      const statusMsg = document.getElementById('mrpSheetStatusMsg');
+
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = '🚀 Gửi phản hồi lên Google Sheet';
+      }
+      if (reqInput) reqInput.value = '';
+      if (zaloInput) zaloInput.value = '';
+      if (compInput) compInput.value = '';
+
+      bubbleElem.style.borderColor = '#10b981';
+      bubbleElem.innerHTML = `🎉 <b>ĐÃ GỬI YÊU CẦU MRP THÀNH CÔNG!</b><br><br>Yêu cầu đã được lưu trực tiếp vào <b>Google Sheet Quản trị viên &amp; AI Agent</b> (cột Hệ thống: <code>MRP</code>).<br><em>Chúng tôi sẽ kiểm tra và phản hồi sớm qua Zalo (${zaloVal || 'Ẩn danh'}).</em>`;
+
+      if (statusMsg) {
+        statusMsg.className = 'sheet-status-alert success';
+        statusMsg.style.display = 'block';
+        statusMsg.innerHTML = '🎉 Đã gửi thành công! Xem xác nhận trong tab <strong>Hỏi đáp tức thì</strong>.';
+      }
+    }
+
+    // CHATBOT MESSAGE RENDERING
+    function appendMessage(text, isUser, chips = []) {
+      const msgDiv = document.createElement('div');
+      msgDiv.className = `chat-msg ${isUser ? 'chat-msg-user' : 'chat-msg-bot'}`;
+      msgDiv.innerHTML = text;
+
+      if (chips && chips.length > 0 && !isUser) {
+        const chipsContainer = document.createElement('div');
+        chipsContainer.className = 'chat-msg-chips';
+        chips.forEach(c => {
+          const chipSpan = document.createElement('span');
+          chipSpan.className = 'chat-chip';
+          chipSpan.textContent = c;
+          chipSpan.onclick = () => askQuestion(c);
+          chipsContainer.appendChild(chipSpan);
+        });
+        msgDiv.appendChild(chipsContainer);
+      }
+
+      chatMessages.appendChild(msgDiv);
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+
+    // QUERY PROCESSOR
+    function askQuestion(q) {
+      if (!chatWin.classList.contains('open')) chatWin.classList.add('open');
+      appendMessage(q, true);
+      processQuery(q);
+    }
+
+    function processQuery(rawQuery) {
+      const query = rawQuery.toLowerCase().trim();
+
+      // Check for multi-turn follow-up intent ("làm gì tiếp theo", "bước tiếp theo")
+      const isNextStepIntent = /tiếp theo|bước sau|làm gì sau|tiếp tục/.test(query);
+      if (isNextStepIntent) {
+        const nextTopic = KB.find(k => k.id === 'next-step-general');
+        if (nextTopic) {
+          const ansText = typeof nextTopic.answer === 'function' ? nextTopic.answer(activeChatContext) : nextTopic.answer;
+          setTimeout(() => appendMessage(ansText, false, nextTopic.chips), 300);
+          return;
+        }
+      }
+
+      // Filter query tokens with Vietnamese Stop Words
+      const tokens = query.split(/[\s,?.!;:()\[\]"]+/).filter(t => t.length > 1 && !STOP_WORDS.has(t));
+
+      let bestMatch = null;
+      let highestScore = 0;
+
+      KB.forEach(item => {
+        let score = 0;
+        
+        // Exact keyword phrase check (Cụm từ dài và chi tiết được ưu tiên trọng số vượt trội)
+        item.keywords.forEach(kw => {
+          const kwLow = kw.toLowerCase();
+          if (query === kwLow) {
+            score += 60; // Khớp tuyệt đối cả câu
+          } else if (query.includes(kwLow)) {
+            const kwWordCount = kwLow.split(' ').length;
+            score += (kwWordCount >= 2) ? (70 + kwWordCount * 25) : 35;
+          }
+        });
+
+        // Token match: Mỗi từ khóa ý nghĩa chỉ tính điểm 1 lần duy nhất cho mỗi bài viết
+        tokens.forEach(tok => {
+          let matched = false;
+          if (item.title.toLowerCase().includes(tok)) {
+            score += 15;
+            matched = true;
+          }
+          if (!matched) {
+            for (let k = 0; k < item.keywords.length; k++) {
+              if (item.keywords[k].toLowerCase().includes(tok)) {
+                score += 10;
+                break;
+              }
+            }
+          }
+        });
+
+        // Context alignment bonus
+        if (item.id.includes(activeChatContext) || activeChatContext.includes(item.id)) {
+          score += 15;
+        }
+
+        if (score > highestScore) {
+          highestScore = score;
+          bestMatch = item;
+        }
+      });
+
+      setTimeout(() => {
+        if (bestMatch && highestScore >= 20) {
+          activeChatContext = bestMatch.id;
+          const ansText = typeof bestMatch.answer === 'function' ? bestMatch.answer(activeChatContext) : bestMatch.answer;
+          appendMessage(ansText, false, bestMatch.chips);
+        } else {
+          appendMessage(
+            `Xin lỗi, tôi chưa tìm thấy câu trả lời chính xác cho câu hỏi "<b>${rawQuery}</b>".<br><br>
+            Bạn có thể thử hỏi với từ khóa cụ thể hơn như: <i>"Nút MAKE PO"</i>, <i>"Nút SAVE trong BOM"</i>, <i>"Dữ liệu Manage PO lấy từ đâu"</i>, hoặc chuyển sang tab gửi yêu cầu kỹ thuật:<br><br>
+            <button onclick="switchMrpTab('sheet')" style="background:#10b981; color:#fff; border:none; padding:7px 12px; border-radius:6px; font-weight:600; cursor:pointer; font-size:0.83rem;">
+              📝 Chuyển sang gửi yêu cầu lên Google Sheet &raquo;
+            </button>`,
+            false,
+            ['Nút MAKE PO', 'Lập BOM định mức', 'Nhập kho Inbound', 'Tính MRP Manage PO']
+          );
+        }
+      }, 350);
+    }
+
+    chatSend.addEventListener('click', () => {
+      const q = chatInput.value.trim();
+      if (!q) return;
+      chatInput.value = '';
+      askQuestion(q);
+    });
+
+    chatInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        const q = chatInput.value.trim();
+        if (!q) return;
+        chatInput.value = '';
+        askQuestion(q);
+      }
+    });
+  </script>
+</body>
+</html>
