@@ -1,6 +1,6 @@
-# CẨM NANG ĐIỆN TỬ VẬN HÀNH HỆ THỐNG ERP / MRP (NEOBAGS V25.02)
+# CẨM NANG ĐIỆN TỬ VẬN HÀNH HỆ THỐNG ERP / MRP (V25.02)
 
-Dự án Cẩm nang hướng dẫn sử dụng trực quan kết hợp Trợ lý ảo AI Client-side dành cho hệ thống quản lý sản xuất và hoạch định nhu cầu nguyên phụ liệu (ERP/MRP) của doanh nghiệp may túi xách NEOBAGS.
+Dự án Cẩm nang hướng dẫn sử dụng trực quan kết hợp Trợ lý ảo AI Client-side dành cho hệ thống quản lý sản xuất và hoạch định nhu cầu nguyên phụ liệu (ERP/MRP) của doanh nghiệp may túi xách.
 
 ---
 

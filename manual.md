@@ -1,6 +1,6 @@
-﻿# CẨM NANG HƯỚNG DẪN SỬ DỤNG HỆ THỐNG ERP / MRP (NEOBAGS V25.02)
+﻿# CẨM NANG HƯỚNG DẪN SỬ DỤNG HỆ THỐNG ERP / MRP (V25.02)
 
-> **Hệ thống:** NEOBAGS ERP/MRP V 25.02  
+> **Hệ thống:** ERP/MRP V 25.02  
 > **Dành cho:** Merchandiser (Đơn hàng), Kỹ thuật/R&D (BOM), Quản lý Sản xuất & Kế hoạch (Planning/PMC), Mua hàng (Purchasing), Quản lý Kho (Warehouse), Giám đốc & Quản trị viên (Admin).  
 > **Bản xem trực quan (Web tương tác):** Mở file [`index.html`](file:///D:/SVG/AI_Agent/manual/MRP/index.html) trực tiếp bằng trình duyệt.  
 > **Chính sách bảo mật:** Toàn bộ đường dẫn URL nội bộ được ẩn và thay thế bằng định danh chuẩn: *"Cổng thông tin hệ thống MRP nội bộ"*. Hệ thống chặn 100% công cụ tìm kiếm và AI Crawler.
@@ -43,7 +43,7 @@
 
 ## 1. TỔNG QUAN KIẾN TRÚC & CHU TRÌNH DỮ LIỆU KHÉP KÍN
 
-Hệ thống NEOBAGS ERP/MRP vận hành theo chu trình sản xuất công nghiệp khép kín, trong đó dữ liệu của mỗi phân hệ là mắt xích liên kết trực tiếp với phân hệ tiếp theo:
+Hệ thống ERP/MRP vận hành theo chu trình sản xuất công nghiệp khép kín, trong đó dữ liệu của mỗi phân hệ là mắt xích liên kết trực tiếp với phân hệ tiếp theo:
 
 ```
 [1. KHÁCH HÀNG & KINH DOANH]
@@ -87,7 +87,7 @@ Hệ thống NEOBAGS ERP/MRP vận hành theo chu trình sản xuất công nghi
 - **Đặc điểm giao diện thực tế:**
   - **Giao diện Tối (Dark Theme):** Tông nền đen xám than `#1a1c1e`, chữ trắng tương phản cao, dịu mắt khi vận hành ca dài tại xưởng và văn phòng.
   - **Thanh Header trên cùng:**
-    + Góc trái: Logo `ERP`, phiên bản `V 25.02 - NEOBAGS`, và đường dẫn breadcrumb trang hiện tại.
+    + Góc trái: Logo `ERP`, phiên bản `V 25.02`, và đường dẫn breadcrumb trang hiện tại.
     + Khu vực trung tâm: 7 Menu điều hướng thả xuống (F/G, PRODUCTION, MATERIAL, TOOLS, CONFIG, CODE, ADMIN).
     + Góc phải: Đồng hồ điện tử nhảy giây thời gian thực `[HH : MM : SS]`.
 
