@@ -7,7 +7,7 @@ Dự án Cẩm nang hướng dẫn sử dụng trực quan kết hợp Trợ lý
 ## 1. CẤU TRÚC BỘ TÀI LIỆU & MÃ NGUỒN
 
 ```text
-D:\SVG\AI_Agent\manual\MRP\
+D:\SVG\AI_Agent\manual\MRP-NEOBAGS\
 ├── index.html          # [CHÍNH] Ứng dụng web Single Page Application tương tác & Chatbot AI
 ├── manual.md           # [TÀI LIỆU] Cẩm nang chi tiết định dạng Markdown đầy đủ nội dung
 ├── robots.txt          # [BẢO MẬT] Cấu hình chặn 100% crawler công cụ tìm kiếm và bot AI
@@ -44,9 +44,9 @@ D:\SVG\AI_Agent\manual\MRP\
 
 Khi bạn muốn đưa cẩm nang lên GitHub để chia sẻ nội bộ qua GitHub Pages:
 
-### Bước 1: Khởi tạo Git repository trong thư mục `manual/MRP`
+### Bước 1: Khởi tạo Git repository trong thư mục `manual/MRP-NEOBAGS`
 ```bash
-cd D:\SVG\AI_Agent\manual\MRP
+cd D:\SVG\AI_Agent\manual\MRP-NEOBAGS
 git init
 git add .
 git commit -m "feat: release interactive MRP manual V25.02 with smart client-side chatbot"
